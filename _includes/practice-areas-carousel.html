@@ -1,0 +1,32 @@
+<section class="practice-section" id="services" aria-labelledby="practice-heading" data-practice-carousel>
+  <div class="practice-shell">
+    <header class="practice-heading">
+      <span class="practice-kicker">DIGITAL MAGNET MEDIA <i aria-hidden="true"></i> CAPABILITIES</span>
+      <h2 id="practice-heading">Our Practice Areas</h2>
+      <p>From the first frame to the final impression, we bring entertainment, creativity, technology and strategy together to create campaigns that move audiences and deliver meaningful impact.</p>
+    </header>
+
+    <div class="practice-scene">
+      <div class="practice-stage" data-practice-stage>
+        <div class="practice-carousel-controls" aria-label="Practice area navigation">
+          <button class="practice-arrow" type="button" data-practice-prev aria-label="Previous practice area"><span aria-hidden="true">←</span></button>
+          <div class="practice-viewport" data-practice-viewport>
+            <div class="practice-track" role="group" aria-label="Choose a practice area" data-practice-track></div>
+          </div>
+          <button class="practice-arrow" type="button" data-practice-next aria-label="Next practice area"><span aria-hidden="true">→</span></button>
+        </div>
+        <div class="practice-active-copy" aria-live="polite" aria-atomic="true">
+          <span class="practice-position" data-practice-position>01 / 07</span>
+          <div class="practice-name-window"><h3 class="practice-active-name" data-practice-name>Film &amp; Entertainment Promotions</h3></div>
+          <div class="practice-tagline-window"><p class="practice-active-tagline" data-practice-tagline>From the first frame to the final applause.</p></div>
+          <button class="practice-explore" type="button" data-practice-open aria-controls="practice-detail" aria-expanded="false">Explore service <span aria-hidden="true">↗</span></button>
+        </div>
+        <p class="practice-instruction">SELECT A PRACTICE AREA TO EXPLORE OUR CAPABILITIES</p>
+      </div>
+
+      <div class="practice-detail" id="practice-detail" data-practice-detail role="region" aria-labelledby="practice-heading" hidden aria-hidden="true" tabindex="-1"></div>
+    </div>
+    <noscript><p class="practice-noscript">Enable JavaScript to explore our seven practice areas.</p></noscript>
+  </div>
+</section>
+<script defer src="{{ '/assets/js/practice-carousel.js' | relative_url }}"></script>

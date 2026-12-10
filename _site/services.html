@@ -119,6 +119,7 @@
 .practice-item-btn:focus-visible{outline:2px solid #8B1C14;outline-offset:4px;}
 </style>
 <link rel="stylesheet" href="/Digital-magnet-media/assets/css/site.css">
+<link rel="stylesheet" href="/Digital-magnet-media/assets/css/practice-carousel.css">
 </head>
 <body class="antialiased selection:bg-crimson selection:text-cream">
 <!-- TOP MINIMAL NOTIFICATION BAR -->
@@ -152,8 +153,40 @@
       </p>
 <div class="stats-row"><div class="stat"><div class="stat-n">1,000+</div><div class="stat-l">Movie Campaigns</div></div><div class="stat"><div class="stat-n">400+</div><div class="stat-l">YouTube Channels</div></div><div class="stat"><div class="stat-n">12B+</div><div class="stat-l">Impressions</div></div></div></div></section>
 <!-- Client logo strip awaits supplied brand assets. -->
-<!-- CORE SERVICES SECTION (INSPIRED BY THE USER'S ATTACHED IMAGE) -->
-<section class="brief-services" id="services"><div class="brief-heading"><p>OUR EXPERTISE</p><h2>Our Practice Areas</h2></div><div class="brief-service-grid"><article class="brief-service"><span>01 / EXPERTISE</span><h3>FILM &amp; ENTERTAINMENT PROMOTIONS</h3><p>Promoting films, trailers, teasers, songs and entertainment properties through targeted digital campaigns and audience engagement.</p><div class="brief-tags"><span>Film Promotions</span><span>YouTube Campaigns</span><span>Trailer Marketing</span><span>Movie Launch Campaigns</span></div><a href="contact.html">LET’S TALK →</a></article><article class="brief-service"><span>02 / EXPERTISE</span><h3>MUSIC MARKETING &amp; DISTRIBUTION</h3><p>Helping music labels, artists and production houses build audiences and distribute music across digital platforms.</p><div class="brief-tags"><span>Music Promotions</span><span>DSP Distribution</span><span>YouTube Music</span><span>Release Marketing</span></div><a href="contact.html">LET’S TALK →</a></article><article class="brief-service"><span>03 / EXPERTISE</span><h3>PERFORMANCE MARKETING</h3><p>Data-driven advertising campaigns designed to increase visibility, generate leads and reach relevant audiences.</p><div class="brief-tags"><span>Google Ads</span><span>Meta Ads</span><span>YouTube Ads</span><span>Lead Generation</span><span>Campaign Optimisation</span></div><a href="contact.html">LET’S TALK →</a></article><article class="brief-service"><span>04 / EXPERTISE</span><h3>SOCIAL MEDIA &amp; BRAND MANAGEMENT</h3><p>Building consistent brand identities and engaging digital communities through strategic social media management.</p><div class="brief-tags"><span>Instagram</span><span>Facebook</span><span>YouTube</span><span>Content Calendars</span><span>Community Management</span></div><a href="contact.html">LET’S TALK →</a></article><article class="brief-service"><span>05 / EXPERTISE</span><h3>CREATIVE &amp; CONTENT PRODUCTION</h3><p>Creating compelling visual content and promotional assets that bring brands, products and entertainment projects to life.</p><div class="brief-tags"><span>Posters</span><span>Promotional Creatives</span><span>Video Editing</span><span>Motion Graphics</span><span>Campaign Concepts</span></div><a href="contact.html">LET’S TALK →</a></article><article class="brief-service"><span>06 / EXPERTISE</span><h3>DIGITAL RIGHTS &amp; CONTENT PROTECTION</h3><p>Supporting rights holders with digital content monitoring, copyright protection and platform rights management.</p><div class="brief-tags"><span>Meta Rights Manager</span><span>YouTube Content ID Coordination</span><span>Copyright Monitoring</span><span>Anti-Piracy Support</span></div><a href="contact.html">LET’S TALK →</a></article><article class="brief-service"><span>07 / EXPERTISE</span><h3>SEO &amp; CONTENT STRATEGY</h3><p>Improving online discoverability through search optimisation, content planning and audience-focused digital strategies.</p><div class="brief-tags"><span>SEO</span><span>Keyword Research</span><span>YouTube SEO</span><span>Content Strategy</span><span>Search Visibility</span></div><a href="contact.html">LET’S TALK →</a></article></div></section>
+<!-- Interactive Practice Areas carousel -->
+<section class="practice-section" id="services" aria-labelledby="practice-heading" data-practice-carousel>
+  <div class="practice-shell">
+    <header class="practice-heading">
+      <span class="practice-kicker">DIGITAL MAGNET MEDIA <i aria-hidden="true"></i> CAPABILITIES</span>
+      <h2 id="practice-heading">Our Practice Areas</h2>
+      <p>From the first frame to the final impression, we bring entertainment, creativity, technology and strategy together to create campaigns that move audiences and deliver meaningful impact.</p>
+    </header>
+
+    <div class="practice-scene">
+      <div class="practice-stage" data-practice-stage>
+        <div class="practice-carousel-controls" aria-label="Practice area navigation">
+          <button class="practice-arrow" type="button" data-practice-prev aria-label="Previous practice area"><span aria-hidden="true">←</span></button>
+          <div class="practice-viewport" data-practice-viewport>
+            <div class="practice-track" role="group" aria-label="Choose a practice area" data-practice-track></div>
+          </div>
+          <button class="practice-arrow" type="button" data-practice-next aria-label="Next practice area"><span aria-hidden="true">→</span></button>
+        </div>
+        <div class="practice-active-copy" aria-live="polite" aria-atomic="true">
+          <span class="practice-position" data-practice-position>01 / 07</span>
+          <div class="practice-name-window"><h3 class="practice-active-name" data-practice-name>Film &amp; Entertainment Promotions</h3></div>
+          <div class="practice-tagline-window"><p class="practice-active-tagline" data-practice-tagline>From the first frame to the final applause.</p></div>
+          <button class="practice-explore" type="button" data-practice-open aria-controls="practice-detail" aria-expanded="false">Explore service <span aria-hidden="true">↗</span></button>
+        </div>
+        <p class="practice-instruction">SELECT A PRACTICE AREA TO EXPLORE OUR CAPABILITIES</p>
+      </div>
+
+      <div class="practice-detail" id="practice-detail" data-practice-detail role="region" aria-labelledby="practice-heading" hidden aria-hidden="true" tabindex="-1"></div>
+    </div>
+    <noscript><p class="practice-noscript">Enable JavaScript to explore our seven practice areas.</p></noscript>
+  </div>
+</section>
+<script defer src="/Digital-magnet-media/assets/js/practice-carousel.js"></script>
+
 <!-- WORKS DONE / BLOCKBUSTER CASE STUDIES SECTION -->
 <!-- CLIENT REVIEWS & TESTIMONIALS SECTION -->
 <section class="py-24 px-6 lg:px-12 bg-[#F5F2EC] border-b border-[#1A1817]/10" id="testimonials">
