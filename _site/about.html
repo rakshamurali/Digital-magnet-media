@@ -1,253 +1,239 @@
-<!DOCTYPE html><html lang="en" style=""><head>
-<meta charset="utf-8">
-<meta content="width=device-width, initial-scale=1.0" name="viewport">
-<title>About — The Founder | Digital Magnet Media</title>
-<meta content="Meet the strategists, storytellers, technologists, and growth architects behind Digital Magnet Media." name="description">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%231a0a08'/%3E%3Cpath d='M14 46V18h8l10 15 10-15h8v28h-8V30L32 44 22 30v16z' fill='%23d4a020'/%3E%3C/svg%3E">
-<!-- Google Fonts -->
-<link href="https://fonts.googleapis.com" rel="preconnect">
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&amp;family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
-<!-- Material Symbols Outlined -->
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
-<!-- Tailwind CSS -->
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script id="tailwind-config">
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              cream: "#F5F2EC",
-              surface: "#FAF8F5",
-              crimson: "#8B1C14",
-              crimsonDark: "#68130D",
-              gold: "#D4A020",
-              charcoal: "#2C1C18",
-              muted: "#665C58",
-              border: "#E2DBD1"
-            }
-          },
-          fontFamily: {
-            anton: ["Bebas Neue", "sans-serif"],
-            grotesk: ["DM Sans", "sans-serif"],
-            mono: ["Space Grotesk", "monospace"],
-            serif: ["Cormorant Garamond", "serif"]
-          }
-        }
-      }
-    }
-  </script>
-<style>
-  .dmm-brand { display: flex; flex-direction: column; text-decoration: none; line-height: 1; }
-  .dmm-wordmark { font-family: "Bebas Neue", sans-serif; font-size: 28px; letter-spacing: 1.4px; color: #8B1C14; line-height: .95; text-transform: uppercase; font-weight: 400; }
-  .dmm-tagline { font-family: "DM Sans", sans-serif; font-size: 9px; letter-spacing: .22em; color: #665C58; text-transform: uppercase; font-weight: 600; margin-top: 4px; }
-.founder-panel{display:grid;grid-template-columns:minmax(0,0.85fr) minmax(0,1.45fr);gap:64px;padding:40px;background:#FAF8F5;border:1px solid #E2DBD1;border-radius:6px;align-items:center;}
-.founder-id{background:#fff;padding:22px;border:1px solid #E2DBD1;border-radius:4px;}
-.founder-label{display:block;font-family:monospace;font-size:10px;font-weight:700;letter-spacing:1px;color:#8B1C14;line-height:1.6;}
-.founder-id-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;}
-.founder-stamp{font-family:monospace;font-size:9px;color:white;background:#8B1C14;padding:3px 6px;}
-.founder-portrait{width:100%;height:auto;object-fit:cover;aspect-ratio:1/1;display:grid;place-items:center;background:#F5F2EC;border:1px solid #E2DBD1;margin-bottom:18px;color:#8B1C14;font-family:"Bebas Neue",sans-serif;font-size:clamp(64px,10vw,112px);}
-.founder-id-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid #E2DBD1;margin-top:20px;padding-top:16px;font-family:monospace;font-size:9px;color:#665C58;}
-.founder-role{font-family:monospace;font-size:11px;color:#665C58;margin-top:6px;}
-.founder-quote{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:22px;line-height:1.5;border-left:2px solid #8B1C14;padding-left:18px;margin:22px 0;color:#2C1C18;}
-.founder-bio{font-size:14px;line-height:1.8;color:#665C58;}
-.founder-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;border-top:1px solid #E2DBD1;padding-top:20px;margin-top:24px;}
-.founder-metric{background:white;border:1px solid #E2DBD1;padding:16px;}
-.founder-metric>div{display:flex;align-items:center;gap:8px;margin-bottom:5px;}
-.founder-metric .material-symbols-outlined{font-size:18px;color:#8B1C14;}
-.founder-metric strong{font-family:"Bebas Neue",sans-serif;font-size:19px;font-weight:400;color:#2C1C18;}
-.founder-metric .founder-label{color:#665C58;font-size:8px;}
-@media(max-width:800px){.founder-panel{grid-template-columns:1fr;gap:32px;padding:24px;}.founder-id{width:100%;max-width:360px;margin:auto;}}
-@media(max-width:380px){.founder-panel{padding:16px;}.founder-metric{padding:10px;}.founder-metric strong{font-size:16px;}}
-.founder-panel{grid-template-columns:minmax(0,.75fr) minmax(0,1.6fr);gap:48px;}
-.founder-metrics{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;}
-.founder-metric{padding:12px 8px;}
-.founder-metric strong{font-size:17px;}
-.founder-quote{margin-top:14px;}
-#founder{border-bottom:0;padding-bottom:64px;}
-.awards-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:28px;}
-.awards-heading>p{color:#665C58;font-size:9px;max-width:330px;}
-.awards-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;}
-.award-card{position:relative;padding:28px 22px;background:#FAF8F5;border:1px solid #E2DBD1;border-radius:4px;}
-.award-icon{color:#B8860B;margin-bottom:22px;}
-.award-card h3{font-family:"Bebas Neue",sans-serif;font-size:23px;line-height:1.1;color:#2C1C18;text-transform:uppercase;margin-bottom:12px;}
-.award-card p{font-size:12px;line-height:1.8;color:#665C58;}
-@media(max-width:1000px){.founder-metrics{grid-template-columns:repeat(2,minmax(0,1fr));}.awards-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
-@media(max-width:800px){.founder-panel{grid-template-columns:1fr;gap:32px;}.awards-heading{align-items:flex-start;flex-direction:column;}}
-@media(max-width:480px){.awards-grid{grid-template-columns:1fr;}}
-</style>
-<link rel="stylesheet" href="/Digital-magnet-media/assets/css/site.css">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | Digital Magnet Media</title>
+  <meta name="description" content="Digital Magnet Media brings film promotions, music marketing, digital strategy, creative production and content protection together with a cinematic point of view.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/Digital-magnet-media/assets/css/site.css">
+  <link rel="stylesheet" href="/Digital-magnet-media/assets/css/about.css">
+  <script src="/Digital-magnet-media/assets/js/about.js" defer></script>
 </head>
-<body class="bg-[#F5F2EC] text-[#2C1C18] font-grotesk antialiased selection:bg-[#8B1C14] selection:text-white">
-<!-- TOP APP BAR -->
-<header class="dmm-header" id="nav"><div class="dmm-header-inner"><a class="dmm-home" href="/Digital-magnet-media/index.html">DIGITAL MAGNET MEDIA</a><button class="dmm-menu" type="button" aria-expanded="false" aria-controls="dmm-navigation">Menu <span aria-hidden="true">☰</span></button><nav class="dmm-navigation" id="dmm-navigation" aria-label="Main navigation"><a href="/Digital-magnet-media/index.html" >Home</a><a href="/Digital-magnet-media/about.html" aria-current="page">About</a><a href="/Digital-magnet-media/services.html" >Services</a><a href="/Digital-magnet-media/contact.html" >Contact</a><a class="dmm-talk" href="/Digital-magnet-media/contact.html">Let's Talk</a></nav></div></header><script>document.querySelector('.dmm-menu').addEventListener('click',function(){const open=this.getAttribute('aria-expanded')!=='true';this.setAttribute('aria-expanded',String(open));document.querySelector('.dmm-header').classList.toggle('menu-open',open);});document.addEventListener('keydown',function(e){if(e.key==='Escape'){document.querySelector('.dmm-header').classList.remove('menu-open');document.querySelector('.dmm-menu').setAttribute('aria-expanded','false');}});</script>
-<main class="w-full">
-<!-- HERO SECTION -->
-<section class="max-w-7xl mx-auto px-6 md:px-12 pt-20 pb-16 border-b border-[#E2DBD1]">
-<div class="max-w-3xl">
-<!-- Scene Marker -->
-<div class="inline-flex items-center gap-2 px-3 py-1 bg-[#FAF8F5] border border-[#E2DBD1] text-[#8B1C14] font-mono text-xs uppercase tracking-wider mb-6">
-<span class="material-symbols-outlined text-sm">movie</span>
-<span class="">Scene 02 — Our Story</span>
-</div>
-<h1 class="font-anton text-5xl md:text-7xl uppercase tracking-tight text-[#2C1C18] leading-[1.05] mb-6">
-        The minds behind <br><span class="text-[#8B1C14]">the blockbuster.</span>
-</h1>
-<p class="font-grotesk text-lg md:text-xl text-[#665C58] leading-relaxed max-w-2xl font-normal">Driven by creativity, industry experience and a passion for digital innovation, we bring brands, entertainment and businesses closer to their audiences through strategic marketing and meaningful digital experiences.</p>
-</div>
-</section>
+<body class="about-page">
+  <header class="dmm-header" id="nav"><div class="dmm-header-inner"><a class="dmm-home" href="/Digital-magnet-media/index.html">DIGITAL MAGNET MEDIA</a><button class="dmm-menu" type="button" aria-expanded="false" aria-controls="dmm-navigation">Menu <span aria-hidden="true">☰</span></button><nav class="dmm-navigation" id="dmm-navigation" aria-label="Main navigation"><a href="/Digital-magnet-media/index.html" >Home</a><a href="/Digital-magnet-media/about.html" aria-current="page">About</a><a href="/Digital-magnet-media/services.html" >Services</a><a href="/Digital-magnet-media/contact.html" >Contact</a><a class="dmm-talk" href="/Digital-magnet-media/contact.html">Let's Talk</a></nav></div></header><script>document.querySelector('.dmm-menu').addEventListener('click',function(){const open=this.getAttribute('aria-expanded')!=='true';this.setAttribute('aria-expanded',String(open));document.querySelector('.dmm-header').classList.toggle('menu-open',open);});document.addEventListener('keydown',function(e){if(e.key==='Escape'){document.querySelector('.dmm-header').classList.remove('menu-open');document.querySelector('.dmm-menu').setAttribute('aria-expanded','false');}});</script>
+  <main class="about-main" id="main-content">
+    <section class="about-hero" id="hero" aria-labelledby="about-hero-title">
+      <div class="about-hero__main about-container">
+        <div class="about-hero__copy">
+          <p class="about-kicker"><span aria-hidden="true"></span>BEHIND THE SCENES / ABOUT US</p>
+          <h1 class="about-hero__title" id="about-hero-title"><span class="about-hero__title-line">THE MINDS</span><span class="about-hero__title-line">BEHIND THE</span><span class="about-hero__title-line about-hero__title-line--accent">BLOCKBUSTER.</span></h1>
+          <p class="about-hero__description">Film promotions, music marketing, digital strategy, creative production and content protection—brought together with a cinematic point of view.</p>
+        </div>
 
+        <div class="about-hero__visual" data-parallax="0.025">
+          <div class="viewfinder" aria-label="Animated cinematic viewfinder">
+            <span class="viewfinder__corner viewfinder__corner--tl" aria-hidden="true"></span>
+            <span class="viewfinder__corner viewfinder__corner--tr" aria-hidden="true"></span>
+            <span class="viewfinder__corner viewfinder__corner--bl" aria-hidden="true"></span>
+            <span class="viewfinder__corner viewfinder__corner--br" aria-hidden="true"></span>
 
-<!-- LEADERSHIP: THE FOUNDER -->
-<section class="max-w-7xl mx-auto px-6 md:px-12 py-20 border-b border-[#E2DBD1]" id="founder">
-<div class="mb-10 max-w-3xl">
-<span class="founder-label">ACT 01 — OUR ORIGIN SCRIPT</span>
-<h2 class="font-anton text-4xl md:text-5xl uppercase tracking-tight text-[#2C1C18] leading-tight mb-4">Forged in Bengaluru.<br><span class="text-[#8B1C14]">Proven across the globe.</span></h2>
-<p class="font-grotesk text-base text-[#665C58] leading-relaxed">Digital Magnet Media was built with a vision to bring creativity, strategic thinking and performance-driven marketing together. Founded in Bengaluru, the journey is driven by a passion for cinema, music, digital media and helping brands create a meaningful presence in the digital world.</p>
-</div>
-<div class="founder-panel">
-<article class="founder-id">
-<div class="founder-id-top"><span class="founder-label">FOUNDER &amp; CEO</span><span class="founder-stamp">FOUNDER</span></div>
-<img class="founder-portrait" src="assets/images/founder-DMM.webp" alt="Dhanu Krishnnaa, Founder and CEO of Digital Magnet Media" width="480" height="480" loading="lazy"/>
-<h3 class="font-anton text-xl uppercase text-[#2C1C18]">Dhanu Krishnnaa</h3>
-<p class="founder-label">FOUNDER &amp; CEO</p>
-<div class="founder-id-bottom"><span>Bengaluru, IN • Nagarbhavi</span><span>EST. 2019</span></div>
-</article>
-<div class="founder-profile">
-<span class="founder-label">THE FOUNDER’S VISION</span>
-<blockquote class="founder-quote">“We build campaigns that cut through the noise—pairing clear brand conviction with measurable commercial performance.”</blockquote>
+            <div class="viewfinder__topline">
+              <span class="viewfinder__telemetry"><span class="viewfinder__record-dot" aria-hidden="true"></span>24 FPS // SCENE 02</span>
+              <span class="viewfinder__frame" id="frame-ticker" aria-hidden="true">FRM 0024</span>
+            </div>
 
+            <div class="viewfinder__reels">
+              <img class="viewfinder__reel viewfinder__reel--left" src="/Digital-magnet-media/assets/images/about/film-reel.svg" alt="" width="96" height="96" aria-hidden="true">
+              <div class="kinetic-reel">
+                <span class="kinetic-reel__label">KINETIC REEL</span>
+                <strong class="kinetic-reel__word" id="kinetic-word">CREATE</strong>
+                <span class="kinetic-reel__sequence"><span>CREATE</span><i aria-hidden="true">•</i><span>CONNECT</span><i aria-hidden="true">•</i><span>AMPLIFY</span><i aria-hidden="true">•</i><span>IMPACT</span></span>
+              </div>
+              <img class="viewfinder__reel viewfinder__reel--right" src="/Digital-magnet-media/assets/images/about/film-reel.svg" alt="" width="96" height="96" aria-hidden="true">
+            </div>
 
-<p class="founder-bio">Founded by Dhanu Krishnnaa, Digital Magnet Media was built on a passion for digital marketing, cinema, music and creative storytelling. With hands-on professional experience across film promotions, music and entertainment operations, performance marketing and digital rights management, Dhanu brings together industry knowledge and practical execution. From promoting Kannada and Telugu feature films to managing digital music operations and executing advertising campaigns, his journey has shaped a vision to create a marketing agency that understands both creativity and performance. Today, Digital Magnet Media aims to help businesses, production houses, music labels and emerging brands build their presence and connect with the right audiences.</p><div class="founder-metrics">
-<div class="founder-metric"><div><span class="material-symbols-outlined" aria-hidden="true">workspace_premium</span><strong>FILM &amp; MUSIC</strong></div><span class="founder-label">ENTERTAINMENT MARKETING</span></div>
-<div class="founder-metric"><div><span class="material-symbols-outlined" aria-hidden="true">trending_up</span><strong>2019</strong></div><span class="founder-label">YEAR FOUNDED</span></div>
-<div class="founder-metric"><div><span class="material-symbols-outlined" aria-hidden="true">emoji_events</span><strong>DIGITAL</strong></div><span class="founder-label">INDUSTRY EXPERTISE</span></div>
-<div class="founder-metric"><div><span class="material-symbols-outlined" aria-hidden="true">public</span><strong>BLR // NYC</strong></div><span class="founder-label">PERFORMANCE HQ</span></div>
-</div>
-</div>
-</div>
-</section><!-- AWARDS AND RECOGNITION -->
-<section class="max-w-7xl mx-auto px-6 md:px-12 pb-20 border-b border-[#E2DBD1]" id="awards">
-<div class="awards-heading"><div><span class="founder-label">OUR APPROACH</span><h2 class="font-anton text-3xl uppercase text-[#2C1C18]">What Defines Our Work</h2></div><p class="founder-label">STRATEGY, CREATIVITY &amp; PERFORMANCE</p></div>
-<div class="awards-grid">
-<article class="award-card"><span class="material-symbols-outlined award-icon" aria-hidden="true">workspace_premium</span><h3>Strategic Thinking</h3><p>Every campaign starts with understanding the brand, audience and business objectives.</p></article>
-<article class="award-card"><span class="material-symbols-outlined award-icon" aria-hidden="true">emoji_events</span><h3>Creative Storytelling</h3><p>Building memorable brand narratives through creative ideas and compelling content.</p></article>
-<article class="award-card"><span class="material-symbols-outlined award-icon" aria-hidden="true">military_tech</span><h3>Performance Focus</h3><p>Data-driven advertising and campaign optimisation focused on measurable outcomes.</p></article>
-<article class="award-card"><span class="material-symbols-outlined award-icon" aria-hidden="true">trending_up</span><h3>Industry Expertise</h3><p>Practical experience across entertainment, music, digital marketing and content protection.</p></article>
-</div>
-</section>
-<!-- CLASSY CINEMATIC QUOTE BLOCK -->
-<section class="max-w-5xl mx-auto px-6 md:px-12 py-20 text-center">
-<div class="w-12 h-0.5 bg-[#8B1C14] mx-auto mb-8"></div>
-<blockquote class="font-serif italic text-2xl md:text-3xl lg:text-4xl text-[#2C1C18] leading-snug max-w-4xl mx-auto font-normal">
-      "In marketing, as in cinema, greatness happens when fearless strategy meets unforgettable craft."
-    </blockquote>
-<p class="font-mono text-xs text-[#8B1C14] font-semibold uppercase tracking-widest mt-6">
-      — Digital Magnet Media Credo
-    </p>
-<div class="w-12 h-0.5 bg-[#8B1C14] mx-auto mt-8"></div>
-</section>
-<!-- SECTION: WHAT WE STAND FOR (CORE VALUES) -->
-<section class="max-w-7xl mx-auto px-6 md:px-12 py-20 border-b border-[#E2DBD1]" id="core-values">
-  <div class="max-w-3xl mb-12">
-    <div class="inline-flex items-center gap-2 px-3 py-1 bg-[#FAF8F5] border border-[#E2DBD1] text-[#8B1C14] font-mono text-xs uppercase tracking-wider mb-4">
-      <span class="material-symbols-outlined text-sm">local_activity</span>
-      <span class="">ACT 03 — OUR CREED</span>
-    </div>
-    <h2 class="font-anton text-4xl md:text-5xl uppercase tracking-tight text-[#2C1C18] leading-tight mb-3">
-      WHAT WE STAND FOR.
-    </h2>
-    <p class="font-grotesk text-base md:text-lg text-[#665C58] leading-relaxed">
-      Four non-negotiable principles that drive every cut, campaign, and conversion.
-    </p>
-  </div>
+            <div class="film-stages" aria-label="Campaign process"><div class="film-stage is-active" data-stage="0" aria-current="step">
+                  <span class="film-stage__title"><i>01</i>IDEA</span>
+                  <span class="film-stage__caption">Strategic Conviction</span>
+                </div><div class="film-stage" data-stage="1">
+                  <span class="film-stage__title"><i>02</i>CAMPAIGN</span>
+                  <span class="film-stage__caption">Creative Production</span>
+                </div><div class="film-stage" data-stage="2">
+                  <span class="film-stage__title"><i>03</i>AUDIENCE</span>
+                  <span class="film-stage__caption">Digital Distribution</span>
+                </div></div>
 
-  <!-- 4-Card Editorial Grid -->
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-    <!-- Value 01 -->
-    <div class="p-6 md:p-8 bg-[#FAF8F5] border border-[#E2DBD1] rounded-lg relative overflow-hidden transition-all duration-200 hover:border-[#8B1C14]/40 hover:shadow-sm">
-      <div class="flex items-center justify-between pb-4 border-b border-[#E2DBD1]/60 mb-4">
-        <span class="font-mono text-xs font-bold text-[#8B1C14] tracking-widest">RULE // 01</span>
-        <span class="material-symbols-outlined text-[#8B1C14] text-lg">visibility</span>
+            <div class="viewfinder__bottomline">
+              <span>35MM ANAMORPHIC</span>
+              <span>BENGALURU // INDIA</span>
+            </div>
+          </div>
+        </div>
       </div>
-      <h3 class="font-anton text-2xl uppercase tracking-tight text-[#2C1C18] mb-3">
-        Clarity Over Cleverness
-      </h3>
-      <p class="font-grotesk text-sm md:text-base text-[#665C58] leading-relaxed">
-        Jargon-free strategy, candid metrics, and straightforward narratives that respect audience intelligence and deliver measurable growth.
-      </p>
-    </div>
 
-    <!-- Value 02 -->
-    <div class="p-6 md:p-8 bg-[#FAF8F5] border border-[#E2DBD1] rounded-lg relative overflow-hidden transition-all duration-200 hover:border-[#8B1C14]/40 hover:shadow-sm">
-      <div class="flex items-center justify-between pb-4 border-b border-[#E2DBD1]/60 mb-4">
-        <span class="font-mono text-xs font-bold text-[#8B1C14] tracking-widest">RULE // 02</span>
-        <span class="material-symbols-outlined text-[#8B1C14] text-lg">movie_filter</span>
+      <div class="about-hero__footer about-container">
+        <div class="scroll-prompt"><span class="scroll-prompt__line" aria-hidden="true"><i></i></span><span>SCROLL TO REEL</span></div>
+        <span class="about-hero__footer-note">FILM PROMOTIONS · MUSIC · DIGITAL</span>
       </div>
-      <h3 class="font-anton text-2xl uppercase tracking-tight text-[#2C1C18] mb-3">
-        Craft in Every Frame
-      </h3>
-      <p class="font-grotesk text-sm md:text-base text-[#665C58] leading-relaxed">
-        From high-velocity technical code to typographic precision, we obsess over every single pixel like a master director on set.
-      </p>
-    </div>
+    </section>
 
-    <!-- Value 03 -->
-    <div class="p-6 md:p-8 bg-[#FAF8F5] border border-[#E2DBD1] rounded-lg relative overflow-hidden transition-all duration-200 hover:border-[#8B1C14]/40 hover:shadow-sm">
-      <div class="flex items-center justify-between pb-4 border-b border-[#E2DBD1]/60 mb-4">
-        <span class="font-mono text-xs font-bold text-[#8B1C14] tracking-widest">RULE // 03</span>
-        <span class="material-symbols-outlined text-[#8B1C14] text-lg">handshake</span>
+    <section class="about-story about-section" id="story" aria-labelledby="story-title">
+      <span class="about-story__watermark" aria-hidden="true">BLR</span>
+      <div class="about-container about-story__inner">
+        <p class="about-eyebrow">ACT 01 — ORIGIN &amp; HERITAGE</p>
+        <h2 class="about-section__title about-story__title" id="story-title">
+          <span>FORGED IN BENGALURU.</span>
+          <span class="text-accent">PROVEN ACROSS THE GLOBE.</span>
+        </h2>
+        <div class="story-columns">
+          <p class="story-columns__lead">A studio shaped by the meeting point of cinema, music and digital craft.</p><p class="story-columns__body">Digital Magnet Media brings film promotions, music marketing and digital strategy together to build campaigns around story, audience and timing.</p><p class="story-columns__body">Creative production gives each idea its visual voice; content protection helps keep the work accounted for across the digital platforms where it appears.</p></div>
+        <div class="about-statistics" aria-label="Digital Magnet Media statistics"><div class="about-statistic">
+              <strong class="about-statistic__number"><span class="about-counter" data-target="1000" data-suffix="+">1,000+</span></strong>
+              <span class="about-statistic__label">Movie Campaigns</span>
+            </div><div class="about-statistic">
+              <strong class="about-statistic__number"><span class="about-counter" data-target="400" data-suffix="+">400+</span></strong>
+              <span class="about-statistic__label">YouTube Channels</span>
+            </div><div class="about-statistic">
+              <strong class="about-statistic__number"><span class="about-counter" data-target="12" data-suffix="B+">12B+</span></strong>
+              <span class="about-statistic__label">Impressions</span>
+            </div><div class="about-statistic">
+              <strong class="about-statistic__number"><span>PENDING</span></strong>
+              <span class="about-statistic__label">Statistic awaiting confirmation</span>
+            </div></div>
       </div>
-      <h3 class="font-anton text-2xl uppercase tracking-tight text-[#2C1C18] mb-3">
-        Skin in the Game
-      </h3>
-      <p class="font-grotesk text-sm md:text-base text-[#665C58] leading-relaxed">
-        We partner on shared upside, aligning our incentives directly with revenue generated, enterprise value, and scale.
-      </p>
-    </div>
+    </section>
 
-    <!-- Value 04 -->
-    <div class="p-6 md:p-8 bg-[#FAF8F5] border border-[#E2DBD1] rounded-lg relative overflow-hidden transition-all duration-200 hover:border-[#8B1C14]/40 hover:shadow-sm">
-      <div class="flex items-center justify-between pb-4 border-b border-[#E2DBD1]/60 mb-4">
-        <span class="font-mono text-xs font-bold text-[#8B1C14] tracking-widest">RULE // 04</span>
-        <span class="material-symbols-outlined text-[#8B1C14] text-lg">psychology</span>
+    <section class="about-founder about-section" id="founder" aria-labelledby="founder-heading">
+      <div class="about-container about-founder__grid">
+        <div class="founder-portrait">
+          <div class="founder-portrait__image-wrap">
+            <img src="/Digital-magnet-media/assets/images/founder-DMM.webp" alt="Portrait of the founder of Digital Magnet Media" width="480" height="480" loading="lazy">
+          </div>
+          <div class="founder-portrait__caption">
+            <div>
+              <h2 id="founder-heading">Founder name pending confirmation</h2>
+              <p>FOUNDER &amp; CEO</p>
+            </div>
+            <span>BENGALURU, INDIA</span>
+          </div>
+        </div>
+        <div class="founder-profile">
+          <p class="about-eyebrow">ACT 02 — THE FOUNDER</p>
+          <p class="founder-profile__label">THE FOUNDER’S PERSPECTIVE</p>
+          <blockquote class="founder-profile__quote">“We build campaigns that cut through the noise—pairing clear brand conviction with measurable commercial performance.”</blockquote>
+          <div class="founder-profile__bio">
+            <div>
+              <h3>01 / ON THE BEGINNING</h3>
+              <p>A Bengaluru-rooted studio, Digital Magnet Media brings creative thinking and performance-minded digital marketing into the same conversation.</p>
+            </div>
+            <div>
+              <h3>02 / ON THE WORK</h3>
+              <p>The founder’s work spans film promotions, music and entertainment operations, performance marketing and digital rights management. That mix informs work across film promotion, music marketing, creative production and content protection.</p>
+            </div>
+          </div>
+        </div>
       </div>
-      <h3 class="font-anton text-2xl uppercase tracking-tight text-[#2C1C18] mb-3">
-        Relentless Curiosity
-      </h3>
-      <p class="font-grotesk text-sm md:text-base text-[#665C58] leading-relaxed">
-        Algorithms change and cultures evolve; we stay perpetually restless, testing fresh narrative formats and performance architectures daily.
-      </p>
-    </div>
-  </div>
-</section>
+    </section>
 
-<section class="bg-[#8B1C14] text-white py-20 px-6 md:px-12" id="contact">
-<div class="max-w-4xl mx-auto text-center">
-<span class="inline-block font-mono text-xs uppercase tracking-widest text-[#F5F2EC]/80 border border-white/20 px-3 py-1 mb-6 rounded-full">
-        Next Chapter
-      </span>
-<h2 class="font-anton text-4xl md:text-6xl uppercase tracking-tight text-white mb-6">
-        Ready to make your brand unforgettable?
-      </h2>
-<p class="font-grotesk text-lg text-white/85 max-w-xl mx-auto mb-8 font-light">
-        Every great brand starts with a great conversation. Tell us about your vision, and let's explore how strategic marketing and creative storytelling can take your brand forward.
-      </p>
-<div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-<a class="w-full sm:w-auto bg-[#F5F2EC] hover:bg-white text-[#8B1C14] font-mono text-xs uppercase tracking-wider font-bold px-8 py-3.5 rounded transition-all shadow hover:shadow-md" href="mailto:info@digitalmagnetmedia.com">
-          Start a Project
-        </a>
-<a class="w-full sm:w-auto border border-white/40 hover:border-white text-white font-mono text-xs uppercase tracking-wider font-semibold px-8 py-3.5 rounded transition-colors" href="services.html">
-          Explore Case Studies
-        </a>
-</div>
-</div>
-</section>
-</main>
-<!-- FOOTER WITH OFFICE ADDRESSES -->
-<footer class="site-footer">
+    <section class="about-awards about-section" id="awards" aria-labelledby="awards-title">
+      <div class="about-container">
+        <div class="awards-heading">
+          <div>
+            <p class="about-eyebrow">HALL OF ACCLAIM</p>
+            <h2 class="about-section__title" id="awards-title">AWARDS &amp; RECOGNITION</h2>
+          </div>
+          <p class="awards-heading__note">Award names, years, awarding bodies and results are withheld until confirmed.</p>
+        </div>
+        <div class="awards-grid"><article class="award-card">
+              <div class="award-card__topline">
+                <span>01 // —</span>
+                <img src="/Digital-magnet-media/assets/images/about/award-mark.svg" alt="" width="28" height="28" aria-hidden="true">
+              </div>
+              <h3>Recognition details pending</h3>
+              <p class="award-card__issuer">AWARD · YEAR · BODY TO BE CONFIRMED</p>
+              <p class="award-card__copy">No award or achievement claim is shown until its details are verified and approved.</p>
+            </article><article class="award-card">
+              <div class="award-card__topline">
+                <span>02 // —</span>
+                <img src="/Digital-magnet-media/assets/images/about/award-mark.svg" alt="" width="28" height="28" aria-hidden="true">
+              </div>
+              <h3>Recognition details pending</h3>
+              <p class="award-card__issuer">AWARD · YEAR · BODY TO BE CONFIRMED</p>
+              <p class="award-card__copy">No award or achievement claim is shown until its details are verified and approved.</p>
+            </article><article class="award-card">
+              <div class="award-card__topline">
+                <span>03 // —</span>
+                <img src="/Digital-magnet-media/assets/images/about/award-mark.svg" alt="" width="28" height="28" aria-hidden="true">
+              </div>
+              <h3>Recognition details pending</h3>
+              <p class="award-card__issuer">AWARD · YEAR · BODY TO BE CONFIRMED</p>
+              <p class="award-card__copy">No award or achievement claim is shown until its details are verified and approved.</p>
+            </article><article class="award-card">
+              <div class="award-card__topline">
+                <span>04 // —</span>
+                <img src="/Digital-magnet-media/assets/images/about/award-mark.svg" alt="" width="28" height="28" aria-hidden="true">
+              </div>
+              <h3>Recognition details pending</h3>
+              <p class="award-card__issuer">AWARD · YEAR · BODY TO BE CONFIRMED</p>
+              <p class="award-card__copy">No award or achievement claim is shown until its details are verified and approved.</p>
+            </article></div>
+      </div>
+    </section>
+
+    <section class="about-manifesto" aria-label="Digital Magnet Media brand philosophy">
+      <div class="about-container about-manifesto__inner">
+        <p class="about-manifesto__eyebrow">CREDO // 00</p>
+        <blockquote><span>In marketing, as in cinema,</span><span>greatness happens when fearless strategy</span><span>meets unforgettable craft.</span></blockquote>
+        <p class="about-manifesto__attribution">— DIGITAL MAGNET MEDIA CREDO</p>
+      </div>
+    </section>
+
+    <section class="about-values about-section" id="core-values" aria-labelledby="values-title">
+      <div class="about-container">
+        <div class="values-heading">
+          <p class="about-eyebrow">ACT 03 — OUR CREED</p>
+          <h2 class="about-section__title" id="values-title">WHAT WE STAND FOR.</h2>
+          <p class="values-heading__intro">Principles that guide every story, campaign and frame.</p>
+        </div>
+        <div class="values-grid"><article class="value-card">
+              <div class="value-card__topline">
+                <span>01</span>
+                <img src="/Digital-magnet-media/assets/images/about/icon-clarity.svg" alt="" width="40" height="40" aria-hidden="true">
+              </div>
+              <h3>Clarity Over Cleverness</h3>
+              <p>Start with the audience, objective and message. Make the strategy clear before the creative goes into production.</p>
+            </article><article class="value-card">
+              <div class="value-card__topline">
+                <span>02</span>
+                <img src="/Digital-magnet-media/assets/images/about/icon-craft.svg" alt="" width="40" height="40" aria-hidden="true">
+              </div>
+              <h3>Craft in Every Frame</h3>
+              <p>From the first concept to the final cut, creative should serve the story and feel at home on its platform.</p>
+            </article><article class="value-card">
+              <div class="value-card__topline">
+                <span>03</span>
+                <img src="/Digital-magnet-media/assets/images/about/icon-accountability.svg" alt="" width="40" height="40" aria-hidden="true">
+              </div>
+              <h3>Skin in the Game</h3>
+              <p>Stay close to the work from the first strategic choice through delivery, learning and refinement.</p>
+            </article><article class="value-card">
+              <div class="value-card__topline">
+                <span>04</span>
+                <img src="/Digital-magnet-media/assets/images/about/icon-curiosity.svg" alt="" width="40" height="40" aria-hidden="true">
+              </div>
+              <h3>Relentless Curiosity</h3>
+              <p>Audiences and platforms change. Keep testing formats and finding sharper ways for stories to travel.</p>
+            </article></div>
+      </div>
+    </section>
+
+    <section class="about-cta" id="contact" aria-labelledby="cta-title">
+      <span class="about-cta__fin" aria-hidden="true">FIN.</span>
+      <div class="about-container about-cta__inner">
+        <p class="about-cta__eyebrow">CLOSING CREDITS // NEXT CHAPTER</p>
+        <h2 id="cta-title">LET’S MAKE SOMETHING UNFORGETTABLE.</h2>
+        <p class="about-cta__description">Have a film, music release or brand campaign to put in motion? Start with a conversation about the story, the audience and the digital plan.</p>
+        <div class="about-cta__actions">
+          <a class="about-cta__button about-cta__button--light" href="mailto:info@digitalmagnetmedia.com">START A PROJECT</a>
+          <a class="about-cta__button about-cta__button--outline" href="/Digital-magnet-media/services.html">EXPLORE CASE STUDIES</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
 <div class="site-footer__inner">
 <div class="site-footer__top">
 <div>
@@ -277,7 +263,5 @@
 </footer>
 
 
-
-
-</body></html>
-
+</body>
+</html>

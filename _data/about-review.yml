@@ -1,0 +1,70 @@
+status: "CLIENT REVIEW REQUIRED — internal only; not rendered on the About page"
+
+founder_identity:
+  status: "Confirm before publication"
+  source_variants:
+    - "Dhanu Krishnaa"
+    - "Dhanu Krishnnaa"
+
+founding_year:
+  status: "Confirm before publication"
+  source_variants:
+    - 2016
+    - 2019
+
+statistics:
+  status: "Proposed figures; require final client approval"
+  proposed:
+    - "1,000+ Movie Campaigns"
+    - "400+ YouTube Channels"
+    - "12B+ Impressions"
+  fourth_statistic: "Pending client confirmation"
+
+awards_and_achievements:
+  status: "Do not display until the award, granting organization, year, category, result and supporting evidence are confirmed"
+  source_candidates_not_rendered:
+    - title: "Best Digital Campaign"
+      year: 2023
+      organization: "IDMA"
+      result: "Gold"
+      related_claim: "4.2x ROAS"
+    - title: "Top Growth Agency"
+      year: 2023
+      organization: "APAC Growth Summit"
+      result: "Leader"
+    - title: "Creative Agency of Year"
+      year: 2022
+      organization: "Creative Guild Asia"
+      result: "Finalist"
+    - title: "Search Marketing Excellence"
+      year: 2021
+      organization: "Digital Excellence Forum"
+      result: "Honor"
+      related_claim: "₹50Cr+ attributed pipeline value"
+
+other_claims_not_rendered:
+  status: "Require documentary confirmation before inclusion"
+  claims:
+    - "₹140Cr+ attributed client revenue"
+    - "12 industry honors"
+    - "New York office/desk"
+    - "International go-to-market, hyper-growth acquisition and cultural brand-turn claims"
+    - "The requested 'Proven across the globe' headline implies global reach; confirm its factual basis before publication"
+
+quotations:
+  status: "Confirm exact wording and attribution before publication"
+  founder_quote: "We build campaigns that cut through the noise—pairing clear brand conviction with measurable commercial performance."
+  brand_credo: "In marketing, as in cinema, greatness happens when fearless strategy meets unforgettable craft."
+
+biography:
+  status: "Confirm factual accuracy before publication"
+  items:
+    - "Experience in film promotions, music and entertainment operations, performance marketing and digital rights management"
+    - "Work promoting Kannada and Telugu feature films"
+    - "Digital music operations and advertising campaigns"
+
+shared_footer:
+  status: "Existing shared footer is preserved per instruction; review its claims separately before publishing"
+  claims_to_review:
+    - "New York Office Branch and listed contact details"
+    - "Bengaluru office address and listed contact details"

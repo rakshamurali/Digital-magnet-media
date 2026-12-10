@@ -1,259 +1,209 @@
 ---
 layout: null
-title: "About — The Founder"
+title: "About Us | Digital Magnet Media"
 permalink: /about.html
 ---
-<!DOCTYPE html><html lang="en" style=""><head>
-<meta charset="utf-8">
-<meta content="width=device-width, initial-scale=1.0" name="viewport">
-<title>About — The Founder | Digital Magnet Media</title>
-<meta content="Meet the strategists, storytellers, technologists, and growth architects behind Digital Magnet Media." name="description">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%231a0a08'/%3E%3Cpath d='M14 46V18h8l10 15 10-15h8v28h-8V30L32 44 22 30v16z' fill='%23d4a020'/%3E%3C/svg%3E">
-<!-- Google Fonts -->
-<link href="https://fonts.googleapis.com" rel="preconnect">
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&amp;family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
-<!-- Material Symbols Outlined -->
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
-<!-- Tailwind CSS -->
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script id="tailwind-config">
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              cream: "#F5F2EC",
-              surface: "#FAF8F5",
-              crimson: "#8B1C14",
-              crimsonDark: "#68130D",
-              gold: "#D4A020",
-              charcoal: "#2C1C18",
-              muted: "#665C58",
-              border: "#E2DBD1"
-            }
-          },
-          fontFamily: {
-            anton: ["Bebas Neue", "sans-serif"],
-            grotesk: ["DM Sans", "sans-serif"],
-            mono: ["Space Grotesk", "monospace"],
-            serif: ["Cormorant Garamond", "serif"]
-          }
-        }
-      }
-    }
-  </script>
-<style>
-  .dmm-brand { display: flex; flex-direction: column; text-decoration: none; line-height: 1; }
-  .dmm-wordmark { font-family: "Bebas Neue", sans-serif; font-size: 28px; letter-spacing: 1.4px; color: #8B1C14; line-height: .95; text-transform: uppercase; font-weight: 400; }
-  .dmm-tagline { font-family: "DM Sans", sans-serif; font-size: 9px; letter-spacing: .22em; color: #665C58; text-transform: uppercase; font-weight: 600; margin-top: 4px; }
-.founder-panel{display:grid;grid-template-columns:minmax(0,0.85fr) minmax(0,1.45fr);gap:64px;padding:40px;background:#FAF8F5;border:1px solid #E2DBD1;border-radius:6px;align-items:center;}
-.founder-id{background:#fff;padding:22px;border:1px solid #E2DBD1;border-radius:4px;}
-.founder-label{display:block;font-family:monospace;font-size:10px;font-weight:700;letter-spacing:1px;color:#8B1C14;line-height:1.6;}
-.founder-id-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;}
-.founder-stamp{font-family:monospace;font-size:9px;color:white;background:#8B1C14;padding:3px 6px;}
-.founder-portrait{width:100%;height:auto;object-fit:cover;aspect-ratio:1/1;display:grid;place-items:center;background:#F5F2EC;border:1px solid #E2DBD1;margin-bottom:18px;color:#8B1C14;font-family:"Bebas Neue",sans-serif;font-size:clamp(64px,10vw,112px);}
-.founder-id-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid #E2DBD1;margin-top:20px;padding-top:16px;font-family:monospace;font-size:9px;color:#665C58;}
-.founder-role{font-family:monospace;font-size:11px;color:#665C58;margin-top:6px;}
-.founder-quote{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:22px;line-height:1.5;border-left:2px solid #8B1C14;padding-left:18px;margin:22px 0;color:#2C1C18;}
-.founder-bio{font-size:14px;line-height:1.8;color:#665C58;}
-.founder-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;border-top:1px solid #E2DBD1;padding-top:20px;margin-top:24px;}
-.founder-metric{background:white;border:1px solid #E2DBD1;padding:16px;}
-.founder-metric>div{display:flex;align-items:center;gap:8px;margin-bottom:5px;}
-.founder-metric .material-symbols-outlined{font-size:18px;color:#8B1C14;}
-.founder-metric strong{font-family:"Bebas Neue",sans-serif;font-size:19px;font-weight:400;color:#2C1C18;}
-.founder-metric .founder-label{color:#665C58;font-size:8px;}
-@media(max-width:800px){.founder-panel{grid-template-columns:1fr;gap:32px;padding:24px;}.founder-id{width:100%;max-width:360px;margin:auto;}}
-@media(max-width:380px){.founder-panel{padding:16px;}.founder-metric{padding:10px;}.founder-metric strong{font-size:16px;}}
-.founder-panel{grid-template-columns:minmax(0,.75fr) minmax(0,1.6fr);gap:48px;}
-.founder-metrics{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;}
-.founder-metric{padding:12px 8px;}
-.founder-metric strong{font-size:17px;}
-.founder-quote{margin-top:14px;}
-#founder{border-bottom:0;padding-bottom:64px;}
-.awards-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:28px;}
-.awards-heading>p{color:#665C58;font-size:9px;max-width:330px;}
-.awards-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;}
-.award-card{position:relative;padding:28px 22px;background:#FAF8F5;border:1px solid #E2DBD1;border-radius:4px;}
-.award-icon{color:#B8860B;margin-bottom:22px;}
-.award-card h3{font-family:"Bebas Neue",sans-serif;font-size:23px;line-height:1.1;color:#2C1C18;text-transform:uppercase;margin-bottom:12px;}
-.award-card p{font-size:12px;line-height:1.8;color:#665C58;}
-@media(max-width:1000px){.founder-metrics{grid-template-columns:repeat(2,minmax(0,1fr));}.awards-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
-@media(max-width:800px){.founder-panel{grid-template-columns:1fr;gap:32px;}.awards-heading{align-items:flex-start;flex-direction:column;}}
-@media(max-width:480px){.awards-grid{grid-template-columns:1fr;}}
-</style>
-<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ page.title }}</title>
+  <meta name="description" content="{{ site.data.about.meta_description | escape }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/about.css' | relative_url }}">
+  <script src="{{ '/assets/js/about.js' | relative_url }}" defer></script>
 </head>
-<body class="bg-[#F5F2EC] text-[#2C1C18] font-grotesk antialiased selection:bg-[#8B1C14] selection:text-white">
-<!-- TOP APP BAR -->
-{% include header.html %}
-<main class="w-full">
-<!-- HERO SECTION -->
-<section class="max-w-7xl mx-auto px-6 md:px-12 pt-20 pb-16 border-b border-[#E2DBD1]">
-<div class="max-w-3xl">
-<!-- Scene Marker -->
-<div class="inline-flex items-center gap-2 px-3 py-1 bg-[#FAF8F5] border border-[#E2DBD1] text-[#8B1C14] font-mono text-xs uppercase tracking-wider mb-6">
-<span class="material-symbols-outlined text-sm">movie</span>
-<span class="">Scene 02 — Our Story</span>
-</div>
-<h1 class="font-anton text-5xl md:text-7xl uppercase tracking-tight text-[#2C1C18] leading-[1.05] mb-6">
-        The minds behind <br><span class="text-[#8B1C14]">the blockbuster.</span>
-</h1>
-<p class="font-grotesk text-lg md:text-xl text-[#665C58] leading-relaxed max-w-2xl font-normal">Driven by creativity, industry experience and a passion for digital innovation, we bring brands, entertainment and businesses closer to their audiences through strategic marketing and meaningful digital experiences.</p>
-</div>
-</section>
+<body class="about-page">
+  {% include header.html %}
+  <main class="about-main" id="main-content">
+    <section class="about-hero" id="hero" aria-labelledby="about-hero-title">
+      <div class="about-hero__main about-container">
+        <div class="about-hero__copy">
+          <p class="about-kicker"><span aria-hidden="true"></span>{{ site.data.about.hero.eyebrow | escape }}</p>
+          <h1 class="about-hero__title" id="about-hero-title">
+            {%- for line in site.data.about.hero.title_lines -%}<span class="about-hero__title-line{% if forloop.last %} about-hero__title-line--accent{% endif %}">{{ line | escape }}</span>{%- endfor -%}
+          </h1>
+          <p class="about-hero__description">{{ site.data.about.hero.description | escape }}</p>
+        </div>
 
+        <div class="about-hero__visual" data-parallax="0.025">
+          <div class="viewfinder" aria-label="Animated cinematic viewfinder">
+            <span class="viewfinder__corner viewfinder__corner--tl" aria-hidden="true"></span>
+            <span class="viewfinder__corner viewfinder__corner--tr" aria-hidden="true"></span>
+            <span class="viewfinder__corner viewfinder__corner--bl" aria-hidden="true"></span>
+            <span class="viewfinder__corner viewfinder__corner--br" aria-hidden="true"></span>
 
-<!-- LEADERSHIP: THE FOUNDER -->
-<section class="max-w-7xl mx-auto px-6 md:px-12 py-20 border-b border-[#E2DBD1]" id="founder">
-<div class="mb-10 max-w-3xl">
-<span class="founder-label">ACT 01 — OUR ORIGIN SCRIPT</span>
-<h2 class="font-anton text-4xl md:text-5xl uppercase tracking-tight text-[#2C1C18] leading-tight mb-4">Forged in Bengaluru.<br><span class="text-[#8B1C14]">Proven across the globe.</span></h2>
-<p class="font-grotesk text-base text-[#665C58] leading-relaxed">Digital Magnet Media was built with a vision to bring creativity, strategic thinking and performance-driven marketing together. Founded in Bengaluru, the journey is driven by a passion for cinema, music, digital media and helping brands create a meaningful presence in the digital world.</p>
-</div>
-<div class="founder-panel">
-<article class="founder-id">
-<div class="founder-id-top"><span class="founder-label">FOUNDER &amp; CEO</span><span class="founder-stamp">FOUNDER</span></div>
-<img class="founder-portrait" src="assets/images/founder-DMM.webp" alt="Dhanu Krishnnaa, Founder and CEO of Digital Magnet Media" width="480" height="480" loading="lazy"/>
-<h3 class="font-anton text-xl uppercase text-[#2C1C18]">Dhanu Krishnnaa</h3>
-<p class="founder-label">FOUNDER &amp; CEO</p>
-<div class="founder-id-bottom"><span>Bengaluru, IN • Nagarbhavi</span><span>EST. 2019</span></div>
-</article>
-<div class="founder-profile">
-<span class="founder-label">THE FOUNDER’S VISION</span>
-<blockquote class="founder-quote">“We build campaigns that cut through the noise—pairing clear brand conviction with measurable commercial performance.”</blockquote>
+            <div class="viewfinder__topline">
+              <span class="viewfinder__telemetry"><span class="viewfinder__record-dot" aria-hidden="true"></span>{{ site.data.about.hero.frame_label | escape }}</span>
+              <span class="viewfinder__frame" id="frame-ticker" aria-hidden="true">FRM 0024</span>
+            </div>
 
+            <div class="viewfinder__reels">
+              <img class="viewfinder__reel viewfinder__reel--left" src="{{ '/assets/images/about/film-reel.svg' | relative_url }}" alt="" width="96" height="96" aria-hidden="true">
+              <div class="kinetic-reel">
+                <span class="kinetic-reel__label">{{ site.data.about.hero.kinetic_label | escape }}</span>
+                <strong class="kinetic-reel__word" id="kinetic-word">{{ site.data.about.hero.kinetic_words[0] | escape }}</strong>
+                <span class="kinetic-reel__sequence">
+                  {%- for word in site.data.about.hero.kinetic_words -%}{%- unless forloop.first -%}<i aria-hidden="true">•</i>{%- endunless -%}<span>{{ word | escape }}</span>{%- endfor -%}
+                </span>
+              </div>
+              <img class="viewfinder__reel viewfinder__reel--right" src="{{ '/assets/images/about/film-reel.svg' | relative_url }}" alt="" width="96" height="96" aria-hidden="true">
+            </div>
 
-<p class="founder-bio">Founded by Dhanu Krishnnaa, Digital Magnet Media was built on a passion for digital marketing, cinema, music and creative storytelling. With hands-on professional experience across film promotions, music and entertainment operations, performance marketing and digital rights management, Dhanu brings together industry knowledge and practical execution. From promoting Kannada and Telugu feature films to managing digital music operations and executing advertising campaigns, his journey has shaped a vision to create a marketing agency that understands both creativity and performance. Today, Digital Magnet Media aims to help businesses, production houses, music labels and emerging brands build their presence and connect with the right audiences.</p><div class="founder-metrics">
-<div class="founder-metric"><div><span class="material-symbols-outlined" aria-hidden="true">workspace_premium</span><strong>FILM &amp; MUSIC</strong></div><span class="founder-label">ENTERTAINMENT MARKETING</span></div>
-<div class="founder-metric"><div><span class="material-symbols-outlined" aria-hidden="true">trending_up</span><strong>2019</strong></div><span class="founder-label">YEAR FOUNDED</span></div>
-<div class="founder-metric"><div><span class="material-symbols-outlined" aria-hidden="true">emoji_events</span><strong>DIGITAL</strong></div><span class="founder-label">INDUSTRY EXPERTISE</span></div>
-<div class="founder-metric"><div><span class="material-symbols-outlined" aria-hidden="true">public</span><strong>BLR // NYC</strong></div><span class="founder-label">PERFORMANCE HQ</span></div>
-</div>
-</div>
-</div>
-</section><!-- AWARDS AND RECOGNITION -->
-<section class="max-w-7xl mx-auto px-6 md:px-12 pb-20 border-b border-[#E2DBD1]" id="awards">
-<div class="awards-heading"><div><span class="founder-label">OUR APPROACH</span><h2 class="font-anton text-3xl uppercase text-[#2C1C18]">What Defines Our Work</h2></div><p class="founder-label">STRATEGY, CREATIVITY &amp; PERFORMANCE</p></div>
-<div class="awards-grid">
-<article class="award-card"><span class="material-symbols-outlined award-icon" aria-hidden="true">workspace_premium</span><h3>Strategic Thinking</h3><p>Every campaign starts with understanding the brand, audience and business objectives.</p></article>
-<article class="award-card"><span class="material-symbols-outlined award-icon" aria-hidden="true">emoji_events</span><h3>Creative Storytelling</h3><p>Building memorable brand narratives through creative ideas and compelling content.</p></article>
-<article class="award-card"><span class="material-symbols-outlined award-icon" aria-hidden="true">military_tech</span><h3>Performance Focus</h3><p>Data-driven advertising and campaign optimisation focused on measurable outcomes.</p></article>
-<article class="award-card"><span class="material-symbols-outlined award-icon" aria-hidden="true">trending_up</span><h3>Industry Expertise</h3><p>Practical experience across entertainment, music, digital marketing and content protection.</p></article>
-</div>
-</section>
-<!-- CLASSY CINEMATIC QUOTE BLOCK -->
-<section class="max-w-5xl mx-auto px-6 md:px-12 py-20 text-center">
-<div class="w-12 h-0.5 bg-[#8B1C14] mx-auto mb-8"></div>
-<blockquote class="font-serif italic text-2xl md:text-3xl lg:text-4xl text-[#2C1C18] leading-snug max-w-4xl mx-auto font-normal">
-      "In marketing, as in cinema, greatness happens when fearless strategy meets unforgettable craft."
-    </blockquote>
-<p class="font-mono text-xs text-[#8B1C14] font-semibold uppercase tracking-widest mt-6">
-      — Digital Magnet Media Credo
-    </p>
-<div class="w-12 h-0.5 bg-[#8B1C14] mx-auto mt-8"></div>
-</section>
-<!-- SECTION: WHAT WE STAND FOR (CORE VALUES) -->
-<section class="max-w-7xl mx-auto px-6 md:px-12 py-20 border-b border-[#E2DBD1]" id="core-values">
-  <div class="max-w-3xl mb-12">
-    <div class="inline-flex items-center gap-2 px-3 py-1 bg-[#FAF8F5] border border-[#E2DBD1] text-[#8B1C14] font-mono text-xs uppercase tracking-wider mb-4">
-      <span class="material-symbols-outlined text-sm">local_activity</span>
-      <span class="">ACT 03 — OUR CREED</span>
-    </div>
-    <h2 class="font-anton text-4xl md:text-5xl uppercase tracking-tight text-[#2C1C18] leading-tight mb-3">
-      WHAT WE STAND FOR.
-    </h2>
-    <p class="font-grotesk text-base md:text-lg text-[#665C58] leading-relaxed">
-      Four non-negotiable principles that drive every cut, campaign, and conversion.
-    </p>
-  </div>
+            <div class="film-stages" aria-label="Campaign process">
+              {%- for stage in site.data.about.hero.stages -%}
+                <div class="film-stage{% if forloop.first %} is-active{% endif %}" data-stage="{{ forloop.index0 }}"{% if forloop.first %} aria-current="step"{% endif %}>
+                  <span class="film-stage__title"><i>{{ forloop.index | prepend: '0' }}</i>{{ stage.title | escape }}</span>
+                  <span class="film-stage__caption">{{ stage.caption | escape }}</span>
+                </div>
+              {%- endfor -%}
+            </div>
 
-  <!-- 4-Card Editorial Grid -->
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-    <!-- Value 01 -->
-    <div class="p-6 md:p-8 bg-[#FAF8F5] border border-[#E2DBD1] rounded-lg relative overflow-hidden transition-all duration-200 hover:border-[#8B1C14]/40 hover:shadow-sm">
-      <div class="flex items-center justify-between pb-4 border-b border-[#E2DBD1]/60 mb-4">
-        <span class="font-mono text-xs font-bold text-[#8B1C14] tracking-widest">RULE // 01</span>
-        <span class="material-symbols-outlined text-[#8B1C14] text-lg">visibility</span>
+            <div class="viewfinder__bottomline">
+              <span>{{ site.data.about.hero.footer_left | escape }}</span>
+              <span>{{ site.data.about.hero.footer_right | escape }}</span>
+            </div>
+          </div>
+        </div>
       </div>
-      <h3 class="font-anton text-2xl uppercase tracking-tight text-[#2C1C18] mb-3">
-        Clarity Over Cleverness
-      </h3>
-      <p class="font-grotesk text-sm md:text-base text-[#665C58] leading-relaxed">
-        Jargon-free strategy, candid metrics, and straightforward narratives that respect audience intelligence and deliver measurable growth.
-      </p>
-    </div>
 
-    <!-- Value 02 -->
-    <div class="p-6 md:p-8 bg-[#FAF8F5] border border-[#E2DBD1] rounded-lg relative overflow-hidden transition-all duration-200 hover:border-[#8B1C14]/40 hover:shadow-sm">
-      <div class="flex items-center justify-between pb-4 border-b border-[#E2DBD1]/60 mb-4">
-        <span class="font-mono text-xs font-bold text-[#8B1C14] tracking-widest">RULE // 02</span>
-        <span class="material-symbols-outlined text-[#8B1C14] text-lg">movie_filter</span>
+      <div class="about-hero__footer about-container">
+        <div class="scroll-prompt"><span class="scroll-prompt__line" aria-hidden="true"><i></i></span><span>SCROLL TO REEL</span></div>
+        <span class="about-hero__footer-note">FILM PROMOTIONS · MUSIC · DIGITAL</span>
       </div>
-      <h3 class="font-anton text-2xl uppercase tracking-tight text-[#2C1C18] mb-3">
-        Craft in Every Frame
-      </h3>
-      <p class="font-grotesk text-sm md:text-base text-[#665C58] leading-relaxed">
-        From high-velocity technical code to typographic precision, we obsess over every single pixel like a master director on set.
-      </p>
-    </div>
+    </section>
 
-    <!-- Value 03 -->
-    <div class="p-6 md:p-8 bg-[#FAF8F5] border border-[#E2DBD1] rounded-lg relative overflow-hidden transition-all duration-200 hover:border-[#8B1C14]/40 hover:shadow-sm">
-      <div class="flex items-center justify-between pb-4 border-b border-[#E2DBD1]/60 mb-4">
-        <span class="font-mono text-xs font-bold text-[#8B1C14] tracking-widest">RULE // 03</span>
-        <span class="material-symbols-outlined text-[#8B1C14] text-lg">handshake</span>
+    <section class="about-story about-section" id="story" aria-labelledby="story-title">
+      <span class="about-story__watermark" aria-hidden="true">BLR</span>
+      <div class="about-container about-story__inner">
+        <p class="about-eyebrow">{{ site.data.about.story.eyebrow | escape }}</p>
+        <h2 class="about-section__title about-story__title" id="story-title">
+          <span>{{ site.data.about.story.title_first | escape }}</span>
+          <span class="text-accent">{{ site.data.about.story.title_second | escape }}</span>
+        </h2>
+        <div class="story-columns">
+          <p class="story-columns__lead">{{ site.data.about.story.lead | escape }}</p>
+          {%- for paragraph in site.data.about.story.paragraphs -%}<p class="story-columns__body">{{ paragraph | escape }}</p>{%- endfor -%}
+        </div>
+        <div class="about-statistics" aria-label="Digital Magnet Media statistics">
+          {%- for stat in site.data.about.story.statistics -%}
+            <div class="about-statistic">
+              <strong class="about-statistic__number">
+                {%- if stat.pending -%}<span>{{ stat.display | escape }}</span>{%- else -%}<span class="about-counter" data-target="{{ stat.target }}" data-suffix="{{ stat.suffix | escape }}">{{ stat.display | escape }}</span>{%- endif -%}
+              </strong>
+              <span class="about-statistic__label">{{ stat.label | escape }}</span>
+            </div>
+          {%- endfor -%}
+        </div>
       </div>
-      <h3 class="font-anton text-2xl uppercase tracking-tight text-[#2C1C18] mb-3">
-        Skin in the Game
-      </h3>
-      <p class="font-grotesk text-sm md:text-base text-[#665C58] leading-relaxed">
-        We partner on shared upside, aligning our incentives directly with revenue generated, enterprise value, and scale.
-      </p>
-    </div>
+    </section>
 
-    <!-- Value 04 -->
-    <div class="p-6 md:p-8 bg-[#FAF8F5] border border-[#E2DBD1] rounded-lg relative overflow-hidden transition-all duration-200 hover:border-[#8B1C14]/40 hover:shadow-sm">
-      <div class="flex items-center justify-between pb-4 border-b border-[#E2DBD1]/60 mb-4">
-        <span class="font-mono text-xs font-bold text-[#8B1C14] tracking-widest">RULE // 04</span>
-        <span class="material-symbols-outlined text-[#8B1C14] text-lg">psychology</span>
+    <section class="about-founder about-section" id="founder" aria-labelledby="founder-heading">
+      <div class="about-container about-founder__grid">
+        <div class="founder-portrait">
+          <div class="founder-portrait__image-wrap">
+            <img src="{{ '/assets/images/founder-DMM.webp' | relative_url }}" alt="{{ site.data.about.founder.image_alt | escape }}" width="480" height="480" loading="lazy">
+          </div>
+          <div class="founder-portrait__caption">
+            <div>
+              <h2 id="founder-heading">{{ site.data.about.founder.name_display | escape }}</h2>
+              <p>{{ site.data.about.founder.role | escape }}</p>
+            </div>
+            <span>{{ site.data.about.founder.location | escape }}</span>
+          </div>
+        </div>
+        <div class="founder-profile">
+          <p class="about-eyebrow">{{ site.data.about.founder.section_label | escape }}</p>
+          <p class="founder-profile__label">{{ site.data.about.founder.quote_label | escape }}</p>
+          <blockquote class="founder-profile__quote">{{ site.data.about.founder.quote | escape }}</blockquote>
+          <div class="founder-profile__bio">
+            <div>
+              <h3>{{ site.data.about.founder.beginning_label | escape }}</h3>
+              <p>{{ site.data.about.founder.beginning | escape }}</p>
+            </div>
+            <div>
+              <h3>{{ site.data.about.founder.experience_label | escape }}</h3>
+              <p>{{ site.data.about.founder.experience | escape }}</p>
+            </div>
+          </div>
+        </div>
       </div>
-      <h3 class="font-anton text-2xl uppercase tracking-tight text-[#2C1C18] mb-3">
-        Relentless Curiosity
-      </h3>
-      <p class="font-grotesk text-sm md:text-base text-[#665C58] leading-relaxed">
-        Algorithms change and cultures evolve; we stay perpetually restless, testing fresh narrative formats and performance architectures daily.
-      </p>
-    </div>
-  </div>
-</section>
+    </section>
 
-<section class="bg-[#8B1C14] text-white py-20 px-6 md:px-12" id="contact">
-<div class="max-w-4xl mx-auto text-center">
-<span class="inline-block font-mono text-xs uppercase tracking-widest text-[#F5F2EC]/80 border border-white/20 px-3 py-1 mb-6 rounded-full">
-        Next Chapter
-      </span>
-<h2 class="font-anton text-4xl md:text-6xl uppercase tracking-tight text-white mb-6">
-        Ready to make your brand unforgettable?
-      </h2>
-<p class="font-grotesk text-lg text-white/85 max-w-xl mx-auto mb-8 font-light">
-        Every great brand starts with a great conversation. Tell us about your vision, and let's explore how strategic marketing and creative storytelling can take your brand forward.
-      </p>
-<div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-<a class="w-full sm:w-auto bg-[#F5F2EC] hover:bg-white text-[#8B1C14] font-mono text-xs uppercase tracking-wider font-bold px-8 py-3.5 rounded transition-all shadow hover:shadow-md" href="mailto:info@digitalmagnetmedia.com">
-          Start a Project
-        </a>
-<a class="w-full sm:w-auto border border-white/40 hover:border-white text-white font-mono text-xs uppercase tracking-wider font-semibold px-8 py-3.5 rounded transition-colors" href="services.html">
-          Explore Case Studies
-        </a>
-</div>
-</div>
-</section>
-</main>
-<!-- FOOTER WITH OFFICE ADDRESSES -->
-{% include footer.html %}
+    <section class="about-awards about-section" id="awards" aria-labelledby="awards-title">
+      <div class="about-container">
+        <div class="awards-heading">
+          <div>
+            <p class="about-eyebrow">{{ site.data.about.awards.eyebrow | escape }}</p>
+            <h2 class="about-section__title" id="awards-title">{{ site.data.about.awards.title | escape }}</h2>
+          </div>
+          <p class="awards-heading__note">{{ site.data.about.awards.note | escape }}</p>
+        </div>
+        <div class="awards-grid">
+          {%- for card in site.data.about.awards.cards -%}
+            <article class="award-card">
+              <div class="award-card__topline">
+                <span>{{ card.number | escape }} // —</span>
+                <img src="{{ '/assets/images/about/award-mark.svg' | relative_url }}" alt="" width="28" height="28" aria-hidden="true">
+              </div>
+              <h3>Recognition details pending</h3>
+              <p class="award-card__issuer">AWARD · YEAR · BODY TO BE CONFIRMED</p>
+              <p class="award-card__copy">No award or achievement claim is shown until its details are verified and approved.</p>
+            </article>
+          {%- endfor -%}
+        </div>
+      </div>
+    </section>
 
+    <section class="about-manifesto" aria-label="Digital Magnet Media brand philosophy">
+      <div class="about-container about-manifesto__inner">
+        <p class="about-manifesto__eyebrow">{{ site.data.about.manifesto.eyebrow | escape }}</p>
+        <blockquote>
+          {%- for line in site.data.about.manifesto.quote_lines -%}<span>{{ line | escape }}</span>{%- endfor -%}
+        </blockquote>
+        <p class="about-manifesto__attribution">{{ site.data.about.manifesto.attribution | escape }}</p>
+      </div>
+    </section>
 
-</body></html>
+    <section class="about-values about-section" id="core-values" aria-labelledby="values-title">
+      <div class="about-container">
+        <div class="values-heading">
+          <p class="about-eyebrow">{{ site.data.about.values.eyebrow | escape }}</p>
+          <h2 class="about-section__title" id="values-title">{{ site.data.about.values.title | escape }}</h2>
+          <p class="values-heading__intro">{{ site.data.about.values.introduction | escape }}</p>
+        </div>
+        <div class="values-grid">
+          {%- for value in site.data.about.values.cards -%}
+            <article class="value-card">
+              <div class="value-card__topline">
+                <span>{{ value.number | escape }}</span>
+                <img src="{{ '/assets/images/about/icon-' | append: value.icon | append: '.svg' | relative_url }}" alt="" width="40" height="40" aria-hidden="true">
+              </div>
+              <h3>{{ value.title | escape }}</h3>
+              <p>{{ value.description | escape }}</p>
+            </article>
+          {%- endfor -%}
+        </div>
+      </div>
+    </section>
 
+    <section class="about-cta" id="contact" aria-labelledby="cta-title">
+      <span class="about-cta__fin" aria-hidden="true">FIN.</span>
+      <div class="about-container about-cta__inner">
+        <p class="about-cta__eyebrow">{{ site.data.about.cta.eyebrow | escape }}</p>
+        <h2 id="cta-title">{{ site.data.about.cta.title | escape }}</h2>
+        <p class="about-cta__description">{{ site.data.about.cta.description | escape }}</p>
+        <div class="about-cta__actions">
+          <a class="about-cta__button about-cta__button--light" href="mailto:{{ site.data.about.cta.primary_email | escape }}">{{ site.data.about.cta.primary_label | escape }}</a>
+          <a class="about-cta__button about-cta__button--outline" href="{{ site.data.about.cta.secondary_url | relative_url }}">{{ site.data.about.cta.secondary_label | escape }}</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  {% include footer.html %}
+</body>
+</html>

@@ -1,0 +1,128 @@
+meta_description: >-
+  Digital Magnet Media brings film promotions, music marketing, digital strategy, creative production and content protection together with a cinematic point of view.
+
+hero:
+  eyebrow: "BEHIND THE SCENES / ABOUT US"
+  title_lines:
+    - "THE MINDS"
+    - "BEHIND THE"
+    - "BLOCKBUSTER."
+  description: >-
+    Film promotions, music marketing, digital strategy, creative production and content protection—brought together with a cinematic point of view.
+  frame_label: "24 FPS // SCENE 02"
+  kinetic_label: "KINETIC REEL"
+  kinetic_words:
+    - "CREATE"
+    - "CONNECT"
+    - "AMPLIFY"
+    - "IMPACT"
+  stages:
+    - title: "IDEA"
+      caption: "Strategic Conviction"
+    - title: "CAMPAIGN"
+      caption: "Creative Production"
+    - title: "AUDIENCE"
+      caption: "Digital Distribution"
+  footer_left: "35MM ANAMORPHIC"
+  footer_right: "BENGALURU // INDIA"
+  process_aria_label: "Campaign process"
+  ticker_initial: "FRM 0024"
+  scroll_prompt: "SCROLL TO REEL"
+  footer_note: "FILM PROMOTIONS · MUSIC · DIGITAL"
+
+story:
+  eyebrow: "ACT 01 — ORIGIN & HERITAGE"
+  title_first: "FORGED IN BENGALURU."
+  title_second: "PROVEN ACROSS THE GLOBE."
+  statistics_aria_label: "Digital Magnet Media statistics"
+  lead: "A studio shaped by the meeting point of cinema, music and digital craft."
+  paragraphs:
+    - >-
+      Digital Magnet Media brings film promotions, music marketing and digital strategy together to build campaigns around story, audience and timing.
+    - >-
+      Creative production gives each idea its visual voice; content protection helps keep the work accounted for across the digital platforms where it appears.
+  statistics:
+    - display: "1,000+"
+      target: 1000
+      suffix: "+"
+      label: "Movie Campaigns"
+    - display: "400+"
+      target: 400
+      suffix: "+"
+      label: "YouTube Channels"
+    - display: "12B+"
+      target: 12
+      suffix: "B+"
+      label: "Impressions"
+    - display: "PENDING"
+      label: "Statistic awaiting confirmation"
+      pending: true
+
+founder:
+  section_label: "ACT 02 — THE FOUNDER"
+  image_alt: "Portrait of the founder of Digital Magnet Media"
+  name_display: "Founder name pending confirmation"
+  role: "FOUNDER & CEO"
+  location: "BENGALURU, INDIA"
+  quote_label: "THE FOUNDER’S PERSPECTIVE"
+  quote: >-
+    “We build campaigns that cut through the noise—pairing clear brand conviction with measurable commercial performance.”
+  beginning_label: "01 / ON THE BEGINNING"
+  beginning: >-
+    A Bengaluru-rooted studio, Digital Magnet Media brings creative thinking and performance-minded digital marketing into the same conversation.
+  experience_label: "02 / ON THE WORK"
+  experience: >-
+    The founder’s work spans film promotions, music and entertainment operations, performance marketing and digital rights management. That mix informs work across film promotion, music marketing, creative production and content protection.
+
+awards:
+  eyebrow: "HALL OF ACCLAIM"
+  title: "AWARDS & RECOGNITION"
+  note: "Award names, years, awarding bodies and results are withheld until confirmed."
+  card_title: "Recognition details pending"
+  card_issuer: "AWARD · YEAR · BODY TO BE CONFIRMED"
+  card_copy: "No award or achievement claim is shown until its details are verified and approved."
+  cards:
+    - number: "01"
+    - number: "02"
+    - number: "03"
+    - number: "04"
+
+manifesto:
+  eyebrow: "CREDO // 00"
+  quote_lines:
+    - "In marketing, as in cinema,"
+    - "greatness happens when fearless strategy"
+    - "meets unforgettable craft."
+  attribution: "— DIGITAL MAGNET MEDIA CREDO"
+
+values:
+  eyebrow: "ACT 03 — OUR CREED"
+  title: "WHAT WE STAND FOR."
+  introduction: "Principles that guide every story, campaign and frame."
+  cards:
+    - number: "01"
+      icon: "clarity"
+      title: "Clarity Over Cleverness"
+      description: "Start with the audience, objective and message. Make the strategy clear before the creative goes into production."
+    - number: "02"
+      icon: "craft"
+      title: "Craft in Every Frame"
+      description: "From the first concept to the final cut, creative should serve the story and feel at home on its platform."
+    - number: "03"
+      icon: "accountability"
+      title: "Skin in the Game"
+      description: "Stay close to the work from the first strategic choice through delivery, learning and refinement."
+    - number: "04"
+      icon: "curiosity"
+      title: "Relentless Curiosity"
+      description: "Audiences and platforms change. Keep testing formats and finding sharper ways for stories to travel."
+
+cta:
+  eyebrow: "CLOSING CREDITS // NEXT CHAPTER"
+  title: "LET’S MAKE SOMETHING UNFORGETTABLE."
+  description: >-
+    Have a film, music release or brand campaign to put in motion? Start with a conversation about the story, the audience and the digital plan.
+  primary_label: "START A PROJECT"
+  primary_email: "info@digitalmagnetmedia.com"
+  secondary_label: "EXPLORE CASE STUDIES"
+  secondary_url: "/services.html"
