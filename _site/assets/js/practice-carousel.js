@@ -82,17 +82,34 @@
     var buttons = [];
     var active = services[0];
     var activeButton = null;
-    var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var reducedMotion = motionQuery.matches;
+    var autoplayButton = root.querySelector('[data-practice-autoplay]');
+    var progressFill = root.querySelector('[data-practice-progress]');
+    var AUTOPLAY_DELAY = 2000;
+    var RESUME_DELAY = 3000;
+    var autoplayUserPaused = reducedMotion;
+    var autoplayTimer = 0;
+    var interactionTimer = 0;
+    var autoplayDeadline = 0;
+    var autoplayRemaining = AUTOPLAY_DELAY;
+    var interactionPending = false;
+    var sectionInView = false;
+    var pageVisible = !document.hidden;
+    var pointerHovering = false;
     var titleTimer = 0;
+    var titleInTimer = 0;
     var drag = null;
     var suppressClick = false;
     var openTimer = 0;
     var closeTimer = 0;
     var resizeTimer = 0;
+    var flipFrame = 0;
+    var centerFrame = 0;
 
     function makeButton(service) {
       var thumbnailSvg = service.svg.replace(' role="img" aria-label=', ' aria-hidden="true" focusable="false" data-art-label=');
-      return '<button class="practice-logo-button" type="button" aria-pressed="false" aria-expanded="false" aria-controls="practice-detail" tabindex="-1" id="practice-service-' + service.key + '" data-service="' + service.key + '" data-index="' + (Number(service.number) - 1) + '" aria-label="' + escapeHTML(service.title) + ' — ' + escapeHTML(service.tagline) + '"><span class="practice-logo-art">' + thumbnailSvg + '</span><span class="practice-logo-caption" aria-hidden="true">' + service.number + ' <i>—</i> ' + escapeHTML(service.category) + '</span></button>';
+      return '<button class="practice-logo-button" type="button" aria-pressed="false" aria-expanded="false" aria-controls="practice-detail" tabindex="-1" id="practice-service-' + service.key + '" data-service="' + service.key + '" data-index="' + (Number(service.number) - 1) + '" aria-label="' + escapeHTML(service.title) + ' — ' + escapeHTML(service.tagline) + ' — ' + escapeHTML(service.category) + '"><span class="practice-logo-art">' + thumbnailSvg + '</span><span class="practice-logo-caption" aria-hidden="true">' + service.number + ' <i>—</i> ' + escapeHTML(service.category) + '</span></button>';
     }
 
     function orderedForCenter(selected) {
@@ -105,6 +122,10 @@
     function centerAndAnimate(selected) {
       var oldRects = new Map();
       buttons.forEach(function (button) { oldRects.set(button, button.getBoundingClientRect()); });
+      if (flipFrame) window.cancelAnimationFrame(flipFrame);
+      track.classList.add('is-reordering');
+      buttons.forEach(function (button) { button.style.setProperty('--flip-x', '0px'); button.style.setProperty('--flip-y', '0px'); });
+      void track.offsetWidth;
       orderedForCenter(selected).forEach(function (service) {
         var button = buttons.find(function (item) { return item.dataset.service === service.key; });
         if (button) track.appendChild(button);
@@ -115,15 +136,20 @@
         button.style.setProperty('--flip-x', (before.left - after.left) + 'px');
         button.style.setProperty('--flip-y', (before.top - after.top) + 'px');
       });
+      activeButton = buttons.find(function (button) { return button.dataset.service === selected.key; });
       if (reducedMotion) {
+        track.classList.remove('is-reordering');
         buttons.forEach(function (button) { button.style.setProperty('--flip-x', '0px'); button.style.setProperty('--flip-y', '0px'); });
       } else {
-        requestAnimationFrame(function () {
+        void track.offsetWidth;
+        flipFrame = window.requestAnimationFrame(function () {
+          track.classList.remove('is-reordering');
           buttons.forEach(function (button) { button.style.setProperty('--flip-x', '0px'); button.style.setProperty('--flip-y', '0px'); });
+          flipFrame = 0;
         });
       }
-      activeButton = buttons.find(function (button) { return button.dataset.service === selected.key; });
-      requestAnimationFrame(function () { centerMobileButton(activeButton); });
+      if (centerFrame) window.cancelAnimationFrame(centerFrame);
+      centerFrame = window.requestAnimationFrame(function () { centerMobileButton(activeButton); centerFrame = 0; });
     }
 
     function centerMobileButton(button) {
@@ -132,9 +158,10 @@
       viewport.scrollTo({ left: Math.max(0, left), behavior: reducedMotion ? 'auto' : 'smooth' });
     }
 
-    function setActive(service, animateCopy) {
+    function setActive(service, animateCopy, announce) {
       if (!service) return;
       active = service;
+      root.querySelector('.practice-active-copy').setAttribute('aria-live', announce === false ? 'off' : 'polite');
       buttons.forEach(function (button) {
         var isActive = button.dataset.service === service.key;
         button.classList.toggle('is-active', isActive);
@@ -146,6 +173,9 @@
       var position = root.querySelector('[data-practice-position]');
       position.textContent = service.number + ' / 07';
       window.clearTimeout(titleTimer);
+      window.clearTimeout(titleInTimer);
+      name.classList.remove('is-in');
+      tagline.classList.remove('is-in');
       if (animateCopy && !reducedMotion) {
         name.classList.add('is-out');
         tagline.classList.add('is-out');
@@ -156,7 +186,7 @@
           tagline.classList.remove('is-out');
           name.classList.add('is-in');
           tagline.classList.add('is-in');
-          window.setTimeout(function () { name.classList.remove('is-in'); tagline.classList.remove('is-in'); }, 740);
+          titleInTimer = window.setTimeout(function () { name.classList.remove('is-in'); tagline.classList.remove('is-in'); titleInTimer = 0; }, 740);
         }, 170);
       } else {
         name.textContent = service.title;
@@ -164,14 +194,106 @@
       }
     }
 
-    function choose(service, animateCopy) {
+    function choose(service, animateCopy, automatic) {
       if (!service || service.key === active.key) return;
-      setActive(service, animateCopy !== false);
+      setActive(service, animateCopy !== false, !automatic);
       centerAndAnimate(service);
+      autoplayRemaining = AUTOPLAY_DELAY;
+      resetProgress();
     }
 
     function activeIndex() { return services.findIndex(function (service) { return service.key === active.key; }); }
-    function step(amount) { choose(services[(activeIndex() + amount + services.length) % services.length], true); }
+    function step(amount) { choose(services[(activeIndex() + amount + services.length) % services.length], true, false); }
+
+    function canAutoplay() {
+      return !autoplayUserPaused && !interactionPending && sectionInView && pageVisible && !pointerHovering && !drag && detail.hidden && !root.classList.contains('is-detail-open');
+    }
+
+    function updateAutoplayControl() {
+      var play = autoplayUserPaused;
+      var label = play ? 'Play automatic carousel' : 'Pause automatic carousel';
+      autoplayButton.setAttribute('aria-label', label);
+      autoplayButton.setAttribute('title', label);
+      autoplayButton.setAttribute('aria-pressed', play ? 'true' : 'false');
+      autoplayButton.querySelector('[data-practice-autoplay-icon]').textContent = play ? '▶' : 'Ⅱ';
+    }
+
+    function resetProgress() {
+      if (!progressFill) return;
+      progressFill.classList.remove('is-running', 'is-paused');
+      void progressFill.offsetWidth;
+      progressFill.classList.add('is-running');
+      if (!canAutoplay()) progressFill.classList.add('is-paused');
+    }
+
+    function pauseAutoplay(preserveTime) {
+      if (autoplayTimer) {
+        if (preserveTime) autoplayRemaining = Math.max(0, autoplayDeadline - Date.now());
+        window.clearTimeout(autoplayTimer);
+        autoplayTimer = 0;
+      }
+      if (progressFill) progressFill.classList.add('is-paused');
+      updateAutoplayControl();
+    }
+
+    function startAutoplay(delay) {
+      if (!canAutoplay()) { pauseAutoplay(true); return; }
+      if (autoplayTimer) return;
+      var wait = typeof delay === 'number' ? Math.max(0, delay) : autoplayRemaining;
+      autoplayRemaining = wait;
+      autoplayDeadline = Date.now() + wait;
+      if (progressFill) progressFill.classList.remove('is-paused');
+      updateAutoplayControl();
+      autoplayTimer = window.setTimeout(function () {
+        autoplayTimer = 0;
+        if (!canAutoplay()) { pauseAutoplay(false); return; }
+        autoplayRemaining = AUTOPLAY_DELAY;
+        choose(services[(activeIndex() + 1) % services.length], true, true);
+        startAutoplay(AUTOPLAY_DELAY);
+      }, wait);
+    }
+
+    function scheduleResume() {
+      window.clearTimeout(interactionTimer);
+      interactionTimer = 0;
+      if (!interactionPending || autoplayUserPaused || pointerHovering || drag || !detail.hidden || root.classList.contains('is-detail-open')) return;
+      interactionTimer = window.setTimeout(function () {
+        interactionTimer = 0;
+        if (pointerHovering || drag || !detail.hidden || root.classList.contains('is-detail-open') || autoplayUserPaused) return;
+        interactionPending = false;
+        startAutoplay(autoplayRemaining);
+      }, RESUME_DELAY);
+    }
+
+    function markInteraction() {
+      interactionPending = true;
+      window.clearTimeout(interactionTimer);
+      interactionTimer = 0;
+      pauseAutoplay(true);
+      scheduleResume();
+    }
+
+    function refreshVisibility() {
+      root.classList.toggle('is-offscreen', !sectionInView || !pageVisible);
+      if (canAutoplay()) startAutoplay(autoplayRemaining);
+      else pauseAutoplay(true);
+    }
+
+    function toggleAutoplay() {
+      autoplayUserPaused = !autoplayUserPaused;
+      window.clearTimeout(interactionTimer);
+      interactionTimer = 0;
+      if (autoplayUserPaused) {
+        interactionPending = false;
+        pauseAutoplay(true);
+      } else {
+        interactionPending = true;
+        autoplayRemaining = AUTOPLAY_DELAY;
+        resetProgress();
+        scheduleResume();
+      }
+      updateAutoplayControl();
+    }
 
     function detailMarkup(service) {
       var capabilityItems = service.deliverables.slice(0, 4).map(function (item) { return '<li>' + escapeHTML(item) + '</li>'; }).join('');
@@ -183,6 +305,10 @@
 
     function openDetails() {
       if (root.classList.contains('is-detail-open')) return;
+      interactionPending = true;
+      window.clearTimeout(interactionTimer);
+      interactionTimer = 0;
+      pauseAutoplay(true);
       window.clearTimeout(closeTimer);
       var stageHeight = stage.getBoundingClientRect().height;
       stage.style.height = stageHeight + 'px';
@@ -247,28 +373,35 @@
         stage.style.height = '';
         stage.style.overflow = '';
         if (activeButton) activeButton.focus({ preventScroll: true });
+        scheduleResume();
       }, reducedMotion ? 1 : 840);
     }
 
     track.innerHTML = services.map(makeButton).join('');
     buttons = Array.prototype.slice.call(track.querySelectorAll('[data-service]'));
     activeButton = buttons[0];
-    setActive(active, false);
+    setActive(active, false, false);
     centerAndAnimate(active);
+    root.classList.add('is-offscreen');
+    resetProgress();
+    updateAutoplayControl();
 
-    root.querySelector('[data-practice-prev]').addEventListener('click', function () { step(-1); });
-    root.querySelector('[data-practice-next]').addEventListener('click', function () { step(1); });
-    root.querySelector('[data-practice-open]').addEventListener('click', openDetails);
+    root.querySelector('[data-practice-prev]').addEventListener('click', function () { markInteraction(); step(-1); });
+    root.querySelector('[data-practice-next]').addEventListener('click', function () { markInteraction(); step(1); });
+    root.querySelector('[data-practice-open]').addEventListener('click', function () { markInteraction(); openDetails(); });
+    autoplayButton.addEventListener('click', toggleAutoplay);
     track.addEventListener('click', function (event) {
       if (suppressClick) { event.preventDefault(); suppressClick = false; return; }
       var button = event.target.closest('[data-service]');
       if (!button) return;
       var selected = services.find(function (service) { return service.key === button.dataset.service; });
+      markInteraction();
       if (selected && selected.key === active.key) openDetails();
       else choose(selected, true);
     });
     track.addEventListener('keydown', function (event) {
       if (!['ArrowLeft', 'ArrowRight', 'Home', 'End', 'Enter', ' '].includes(event.key)) return;
+      markInteraction();
       if (event.key === 'Enter' || event.key === ' ') {
         event.preventDefault();
         var focusedTab = event.target.closest('[data-service]');
@@ -293,6 +426,7 @@
     viewport.addEventListener('pointerdown', function (event) {
       if (event.button !== undefined && event.button !== 0) return;
       drag = { x: event.clientX, y: event.clientY, scrollLeft: viewport.scrollLeft, moved: false, id: event.pointerId };
+      markInteraction();
       if (event.pointerType === 'mouse') viewport.setPointerCapture(event.pointerId);
     });
     viewport.addEventListener('pointermove', function (event) {
@@ -309,7 +443,7 @@
       var dx = event.clientX - drag.x;
       var didMove = drag.moved;
       drag = null;
-      if (!didMove) return;
+      if (!didMove) { markInteraction(); return; }
       suppressClick = true;
       if (window.matchMedia('(max-width:1050px)').matches) {
         track.style.removeProperty('--drag-x');
@@ -326,11 +460,24 @@
         track.style.removeProperty('--drag-x');
         if (Math.abs(dx) > 35) step(dx < 0 ? 1 : -1);
       }
+      markInteraction();
       window.setTimeout(function () { suppressClick = false; }, 280);
     }
     viewport.addEventListener('pointerup', finishDrag);
-    viewport.addEventListener('pointercancel', function () { drag = null; track.style.removeProperty('--drag-x'); });
+    viewport.addEventListener('pointercancel', function () { drag = null; track.style.removeProperty('--drag-x'); markInteraction(); });
 
+    root.addEventListener('mouseenter', function () {
+      pointerHovering = true;
+      interactionPending = true;
+      window.clearTimeout(interactionTimer);
+      interactionTimer = 0;
+      pauseAutoplay(true);
+    });
+    root.addEventListener('mouseleave', function () {
+      pointerHovering = false;
+      scheduleResume();
+    });
+    root.addEventListener('focusin', markInteraction);
     root.addEventListener('pointermove', function (event) {
       if (event.pointerType === 'touch' || root.classList.contains('is-detail-open')) return;
       var rect = activeButton.getBoundingClientRect();
@@ -342,9 +489,52 @@
     root.addEventListener('pointerleave', function () {
       buttons.forEach(function (button) { button.style.setProperty('--tilt-x', '0deg'); button.style.setProperty('--tilt-y', '0deg'); });
     });
+    document.addEventListener('visibilitychange', function () {
+      pageVisible = !document.hidden;
+      refreshVisibility();
+    });
+    if (motionQuery.addEventListener) {
+      motionQuery.addEventListener('change', function (event) {
+        reducedMotion = event.matches;
+        if (reducedMotion) {
+          autoplayUserPaused = true;
+          interactionPending = false;
+          window.clearTimeout(interactionTimer);
+          interactionTimer = 0;
+          pauseAutoplay(true);
+        }
+        updateAutoplayControl();
+        refreshVisibility();
+      });
+    }
+    if ('IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.target !== root) return;
+          sectionInView = entry.isIntersecting && entry.intersectionRatio > 0;
+          refreshVisibility();
+        });
+      }, { threshold: 0 });
+      observer.observe(root);
+    } else {
+      var checkSectionVisibility = function () {
+        var rect = root.getBoundingClientRect();
+        sectionInView = rect.bottom > 0 && rect.top < window.innerHeight;
+        refreshVisibility();
+      };
+      window.addEventListener('scroll', checkSectionVisibility, { passive: true });
+      checkSectionVisibility();
+    }
     window.addEventListener('resize', function () {
       window.clearTimeout(resizeTimer);
-      resizeTimer = window.setTimeout(function () { if (!root.classList.contains('is-detail-open')) centerMobileButton(activeButton); }, 120);
+      resizeTimer = window.setTimeout(function () {
+        if (!root.classList.contains('is-detail-open')) centerMobileButton(activeButton);
+        if (!('IntersectionObserver' in window)) {
+          var rect = root.getBoundingClientRect();
+          sectionInView = rect.bottom > 0 && rect.top < window.innerHeight;
+          refreshVisibility();
+        }
+      }, 120);
     });
   }
 
