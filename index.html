@@ -1996,37 +1996,7 @@ permalink: /index.html
       <span style="font-size: 12px">🎬</span> Take 01
     </button>
     <!-- NAV -->
-    <nav id="nav">
-      <a class="brand dmm-brand" href="#home">
-        <span class="dmm-wordmark">DIGITAL MAGNET MEDIA</span>
-        <span class="dmm-tagline">BRANDS. CINEMA. IMPACT.</span>
-      </a>
-      <ul class="nul">
-        <li><a class="on" href="#home" id="nl-home">Home</a></li>
-        <li><a href="about.html" id="nl-about">About</a></li>
-        <li><a href="services.html" id="nl-works">Services &amp; Works</a></li>
-        <li><a href="contact.html" id="nl-contact">Contact</a></li>
-      </ul>
-      <div class="nav-actions">
-        <button
-          class="nav-replay-btn"
-          onclick="resetAndReplayEntrance()"
-          title="Re-experience entrance"
-        >
-          🎬 Take 01
-        </button>
-        <button
-          class="ncta"
-          onclick="
-            document
-              .getElementById('contact')
-              .scrollIntoView({ behavior: 'smooth' })
-          "
-        >
-          GET TICKETS
-        </button>
-      </div>
-    </nav>
+    {% include header.html %}
     <!-- 01. HOME PAGE -->
     <main id="home">
       <section class="hero" id="heroHome">
@@ -2449,40 +2419,10 @@ permalink: /index.html
             brand to a<br />
             <span class="cr">blockbuster</span> <span class="gd">run.</span>
           </div>
-          <p class="h-tag">
-            We orchestrate high-fidelity
-            <span class="kw">marketing campaigns</span> that don't just reach
-            audiences — they command and
-            <span class="kw">stand out to millions.</span>
-          </p>
+          <p class="h-tag">We bring brands to the spotlight through strategic marketing, creative storytelling, and performance-driven digital campaigns. From cinema to businesses, we turn attention into measurable growth.</p>
         </div>
         <div class="h-bot">
-          <div class="h-btns">
-            <button
-              class="btn-cr"
-              onclick="
-                document
-                  .getElementById('contact')
-                  .scrollIntoView({ behavior: 'smooth' })
-              "
-            >
-              Audition Your Brand
-            </button>
-            <button
-              class="btn-ol"
-              onclick="
-                document
-                  .getElementById(
-                    window.matchMedia('(max-width: 900px)').matches
-                      ? 'mobile-showreel'
-                      : 'heroHome',
-                  )
-                  .scrollIntoView({ behavior: 'smooth' })
-              "
-            >
-              Watch Showreel
-            </button>
-          </div>
+          <div class="h-btns"><a class="btn-cr" href="contact.html">LET’S WORK TOGETHER</a></div>
           <div class="h-scroll-ind">
             <div class="hsl"></div>
             <div class="hsb">Scroll</div>
@@ -2587,60 +2527,19 @@ permalink: /index.html
       <!-- TICKER MARQUEE -->
       <div class="mq">
         <div class="mqi">
-          <div class="mq-item">
-            BRAND STRATEGY<span class="mq-dot">◆</span>GROWTH MARKETING<span
-              class="mq-dot"
-              >◆</span
-            >CONTENT &amp; SEO<span class="mq-dot">◆</span>CREATIVE
-            DIRECTION<span class="mq-dot">◆</span>BRAND STRATEGY<span
-              class="mq-dot"
-              >◆</span
-            >GROWTH MARKETING<span class="mq-dot">◆</span>CONTENT &amp; SEO<span
-              class="mq-dot"
-              >◆</span
-            >CREATIVE DIRECTION<span class="mq-dot">◆</span>
-          </div>
-          <div class="mq-item">
-            BRAND STRATEGY<span class="mq-dot">◆</span>GROWTH MARKETING<span
-              class="mq-dot"
-              >◆</span
-            >CONTENT &amp; SEO<span class="mq-dot">◆</span>CREATIVE
-            DIRECTION<span class="mq-dot">◆</span>BRAND STRATEGY<span
-              class="mq-dot"
-              >◆</span
-            >GROWTH MARKETING<span class="mq-dot">◆</span>CONTENT &amp; SEO<span
-              class="mq-dot"
-              >◆</span
-            >CREATIVE DIRECTION<span class="mq-dot">◆</span>
-          </div>
+          <div class="mq-item">FILM PROMOTIONS<span class="mq-dot">◆</span>MUSIC MARKETING<span class="mq-dot">◆</span>PERFORMANCE MARKETING<span class="mq-dot">◆</span>GOOGLE &amp; META ADS<span class="mq-dot">◆</span>DIGITAL DISTRIBUTION<span class="mq-dot">◆</span>CONTENT &amp; SEO<span class="mq-dot">◆</span>BRAND STRATEGY<span class="mq-dot">◆</span>DIGITAL RIGHTS MANAGEMENT<span class="mq-dot">◆</span>ONLINE REPUTATION MANAGEMENT<span class="mq-dot">◆</span>WEB DESIGN &amp; DIGITAL EXPERIENCE<span class="mq-dot">◆</span></div>
+          <div class="mq-item">FILM PROMOTIONS<span class="mq-dot">◆</span>MUSIC MARKETING<span class="mq-dot">◆</span>PERFORMANCE MARKETING<span class="mq-dot">◆</span>GOOGLE &amp; META ADS<span class="mq-dot">◆</span>DIGITAL DISTRIBUTION<span class="mq-dot">◆</span>CONTENT &amp; SEO<span class="mq-dot">◆</span>BRAND STRATEGY<span class="mq-dot">◆</span>DIGITAL RIGHTS MANAGEMENT<span class="mq-dot">◆</span>ONLINE REPUTATION MANAGEMENT<span class="mq-dot">◆</span>WEB DESIGN &amp; DIGITAL EXPERIENCE<span class="mq-dot">◆</span></div>
         </div>
       </div>
       <!-- STATS COUNTER BAR -->
-      <div class="stats-row">
-        <div class="stat">
-          <div class="stat-n">98<sup>%</sup></div>
-          <div class="stat-l">Retention Rate</div>
-        </div>
-        <div class="stat">
-          <div class="stat-n">400<sup>+</sup></div>
-          <div class="stat-l">Blockbusters</div>
-        </div>
-        <div class="stat">
-          <div class="stat-n">12B<sup>+</sup></div>
-          <div class="stat-l">Impressions</div>
-        </div>
-        <div class="stat">
-          <div class="stat-n">24<sup>/7</sup></div>
-          <div class="stat-l">Creative Desk</div>
-        </div>
-      </div>
-      <!-- BRAND STATEMENT -->
+      <div class="stats-row"><div class="stat"><div class="stat-n">1,000+</div><div class="stat-l">Movie Campaigns</div></div><div class="stat"><div class="stat-n">400+</div><div class="stat-l">YouTube Channels</div></div><div class="stat"><div class="stat-n">12B+</div><div class="stat-l">Impressions</div></div></div>
+<!-- BRAND STATEMENT -->
       <section class="sec s0 brand-statement" aria-label="Our brand promise">
         <h2>WE DON’T JUST PROMOTE YOUR BRAND.<br />WE MAKE IT MATTER.</h2>
       </section>
       <!-- PRODUCTION DEPARTMENTS -->
       <section class="sec s1" id="services">
-        <div class="eb"><span class="ebt">Production Departments</span></div>
+        <div class="eb"><span class="ebt">Digital Magnet Media’s expertise</span></div>
         <h2 class="sh">Every channel,<br />one <em>strategy.</em></h2>
         <div class="srv-grid">
           <article class="srv">
@@ -2648,66 +2547,48 @@ permalink: /index.html
               <span class="srv-label">DEPT // 01</span
               ><span class="srv-num" aria-hidden="true">01</span>
             </div>
-            <h3 class="srv-title">Brand Strategy</h3>
-            <p class="srv-desc">
-              Core positioning, narrative mythos, and distinct brand identity
-              built to command market recall.
-            </p>
+            <h3 class="srv-title">FILM &amp; ENTERTAINMENT MARKETING</h3>
+            <p class="srv-desc">Strategic digital campaigns for feature films, trailers, teasers, movie releases and entertainment properties. We build audience awareness and drive visibility across digital platforms.</p>
           </article>
           <article class="srv">
             <div class="srv-head-row">
               <span class="srv-label">DEPT // 02</span
               ><span class="srv-num" aria-hidden="true">02</span>
             </div>
-            <h3 class="srv-title">Growth Marketing &amp; Paid Media</h3>
-            <p class="srv-desc">
-              Algorithmic media buying, multi-channel performance funnels, and
-              high-velocity ROAS.
-            </p>
+            <h3 class="srv-title">MUSIC MARKETING &amp; DISTRIBUTION</h3>
+            <p class="srv-desc">End-to-end digital support for music labels, artists and independent creators, covering release strategy, platform distribution coordination, YouTube operations and music promotions.</p>
           </article>
           <article class="srv">
             <div class="srv-head-row">
               <span class="srv-label">DEPT // 03</span
               ><span class="srv-num" aria-hidden="true">03</span>
             </div>
-            <h3 class="srv-title">Content &amp; Social Choreography</h3>
-            <p class="srv-desc">
-              Pattern-breaking social narratives, viral creator distribution,
-              and community scale.
-            </p>
+            <h3 class="srv-title">PERFORMANCE MARKETING &amp; PAID MEDIA</h3>
+            <p class="srv-desc">Data-driven advertising campaigns designed to increase brand awareness, generate qualified leads and improve campaign performance across Google, YouTube, Facebook and Instagram.</p>
           </article>
           <article class="srv">
             <div class="srv-head-row">
               <span class="srv-label">DEPT // 04</span
               ><span class="srv-num" aria-hidden="true">04</span>
             </div>
-            <h3 class="srv-title">Web Design &amp; Digital Tech</h3>
-            <p class="srv-desc">
-              High-speed interactive web flagships engineered for frictionless
-              conversion and cinematic polish.
-            </p>
+            <h3 class="srv-title">SOCIAL MEDIA &amp; BRAND STRATEGY</h3>
+            <p class="srv-desc">Building strong digital identities through content planning, social media management, brand positioning and audience engagement strategies.</p>
           </article>
           <article class="srv">
             <div class="srv-head-row">
               <span class="srv-label">DEPT // 05</span
               ><span class="srv-num" aria-hidden="true">05</span>
             </div>
-            <h3 class="srv-title">Lifecycle &amp; Retention</h3>
-            <p class="srv-desc">
-              Automated behavioral email/SMS journeys designed to turn
-              first-time buyers into lifetime advocates.
-            </p>
+            <h3 class="srv-title">DIGITAL RIGHTS &amp; CONTENT PROTECTION</h3>
+            <p class="srv-desc">Helping content owners and entertainment businesses monitor, protect and manage their digital assets through copyright monitoring, rights management and anti-piracy coordination.</p>
           </article>
           <article class="srv">
             <div class="srv-head-row">
               <span class="srv-label">DEPT // 06</span
               ><span class="srv-num" aria-hidden="true">06</span>
             </div>
-            <h3 class="srv-title">Theatrical Asset Production</h3>
-            <p class="srv-desc">
-              Commercial film direction, 3D motion graphics, and high-impact
-              creative suites for all channels.
-            </p>
+            <h3 class="srv-title">CREATIVE PRODUCTION &amp; DIGITAL EXPERIENCES</h3>
+            <p class="srv-desc">Creating compelling visual identities and digital experiences through promotional creatives, video production, graphic design, website development and campaign assets.</p>
           </article>
         </div>
       </section>
@@ -2786,10 +2667,7 @@ permalink: /index.html
             >
               "The Mastermind Script Analysis"
             </p>
-            <p class="proc-desc">
-              Deep-dive research, audience diagnostics, and detective script
-              breakdown to uncover your brand's unique narrative angle.
-            </p>
+            <p class="proc-desc">We study your brand, understand your audience, analyse competitors and identify opportunities to build a strong foundation for your digital growth.</p>
           </div>
           <!-- Act 02: Rajinikanth -->
           <div class="proc-step">
@@ -2851,10 +2729,7 @@ permalink: /index.html
             >
               "The Superstar Blueprint • En vazhi, thani vazhi"
             </p>
-            <p class="proc-desc">
-              Unstoppable multi-channel roadmap with distinctive market
-              positioning engineered to command instant industry leadership.
-            </p>
+            <p class="proc-desc">We develop a customised marketing roadmap aligned with your objectives, target audience, budget and business goals.</p>
           </div>
           <!-- Act 03: Allu Arjun -->
           <div class="proc-step">
@@ -2916,10 +2791,7 @@ permalink: /index.html
             >
               "The Mass Action Delivery • Thaggedhe Le"
             </p>
-            <p class="proc-desc">
-              High-octane campaigns premiere across all channels. High-fidelity
-              creative collides with ruthless performance marketing.
-            </p>
+            <p class="proc-desc">Our team brings the strategy to life through creative production, digital advertising, content distribution and multi-platform campaign management.</p>
           </div>
           <!-- Act 04: Yash (Rocky Bhai) -->
           <div class="proc-step">
@@ -2980,10 +2852,7 @@ permalink: /index.html
             >
               "Box Office Supremacy • Salaam Rocky Bhai"
             </p>
-            <p class="proc-desc">
-              Compounding ROI, exponential brand equity, and sustained market
-              dominion that ensures an unstoppable 100-day box office run.
-            </p>
+            <p class="proc-desc">We monitor performance, analyse campaign insights and continuously optimise our approach to improve reach, engagement, lead generation and business growth.</p>
           </div>
         </div>
       </section>
@@ -2995,25 +2864,16 @@ permalink: /index.html
         <h2 class="sh"><em>Iconic lines,</em><br />real results.</h2>
         <div class="dlg-grid">
           <div class="dlg">
-            <p class="dlg-q">
-              "Aa dinagalu hogi hoguttave… aadare namma brand yavagaloo
-              iruttade!"
-            </p>
+            <p class="dlg-q">Brand andre hesaru maatra alla... adu janara manasalli ulibeku!</p>
             <div class="dlg-attr">— The Digital Magnet Way</div>
           </div>
           <div class="dlg">
-            <p class="dlg-q">
-              "In this industry your brand either grows or it disappears. We
-              make sure it grows."
-            </p>
-            <div class="dlg-attr">— Digital Magnet Media</div>
+            <p class="dlg-q">Good marketing gets attention. Great marketing creates impact.</p>
+            <div class="dlg-attr">— OUR PHILOSOPHY</div>
           </div>
           <div class="dlg">
-            <p class="dlg-q">
-              "They said impossible. We said — just watch us. Every campaign, a
-              blockbuster."
-            </p>
-            <div class="dlg-attr">— Sandalwood Spirit</div>
+            <p class="dlg-q">We don&#x27;t chase numbers alone. We build stories, audiences and lasting brands.</p>
+            <div class="dlg-attr">— THE DIGITAL MAGNET PROMISE</div>
           </div>
           <div class="dlg">
             <p class="dlg-q">
@@ -3032,7 +2892,7 @@ permalink: /index.html
         </h2>
         <button
           class="btn-gd"
-          onclick="window.location.href = 'mailto:india@digitalmagnetmedia.com'"
+          onclick="window.location.href = 'mailto:info@digitalmagnetmedia.com'"
         >
           Begin a Conversation
         </button>

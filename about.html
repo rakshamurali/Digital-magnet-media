@@ -87,29 +87,7 @@ permalink: /about.html
 </head>
 <body class="bg-[#F5F2EC] text-[#2C1C18] font-grotesk antialiased selection:bg-[#8B1C14] selection:text-white">
 <!-- TOP APP BAR -->
-<header class="sticky top-0 z-50 bg-[#F5F2EC]/95 backdrop-blur-md border-b border-[#E2DBD1]">
-<div class="max-w-7xl mx-auto px-6 md:px-12 py-4 flex items-center justify-between">
-<!-- Brand Logo -->
-<a class="dmm-brand" href="index.html">
-<span class="dmm-wordmark">DIGITAL MAGNET MEDIA</span>
-<span class="dmm-tagline">BRANDS. CINEMA. IMPACT.</span>
-</a>
-<!-- Clean Navigation Links -->
-<nav class="hidden md:flex items-center gap-9">
-<a class="text-sm font-medium text-[#2C1C18] hover:text-[#8B1C14] transition-colors" href="index.html">Home</a>
-<a class="text-sm font-semibold text-[#8B1C14] border-b-2 border-[#8B1C14] pb-0.5" href="about.html">About</a>
-<a class="text-sm font-medium text-[#2C1C18] hover:text-[#8B1C14] transition-colors" href="services.html">Services &amp; Works</a>
-<a class="text-sm font-medium text-[#2C1C18] hover:text-[#8B1C14] transition-colors" href="contact.html">Contact</a>
-</nav>
-<!-- Header CTA -->
-<div>
-<a class="inline-flex items-center gap-2 bg-[#8B1C14] hover:bg-[#68130D] text-white text-xs font-mono font-semibold uppercase tracking-wider px-5 py-2.5 rounded transition-all duration-200 shadow-sm hover:shadow" href="contact.html">
-        Start a Project
-        <span class="material-symbols-outlined text-sm">arrow_forward</span>
-</a>
-</div>
-</div>
-</header>
+{% include header.html %}
 <main class="w-full">
 <!-- HERO SECTION -->
 <section class="max-w-7xl mx-auto px-6 md:px-12 pt-20 pb-16 border-b border-[#E2DBD1]">
@@ -122,9 +100,7 @@ permalink: /about.html
 <h1 class="font-anton text-5xl md:text-7xl uppercase tracking-tight text-[#2C1C18] leading-[1.05] mb-6">
         The minds behind <br><span class="text-[#8B1C14]">the blockbuster.</span>
 </h1>
-<p class="font-grotesk text-lg md:text-xl text-[#665C58] leading-relaxed max-w-2xl font-normal">
-        Strategists, storytellers, technologists, and growth specialists working together to build memorable brands and measurable growth.
-      </p>
+<p class="font-grotesk text-lg md:text-xl text-[#665C58] leading-relaxed max-w-2xl font-normal">Driven by creativity, industry experience and a passion for digital innovation, we bring brands, entertainment and businesses closer to their audiences through strategic marketing and meaningful digital experiences.</p>
 </div>
 </section>
 
@@ -134,11 +110,11 @@ permalink: /about.html
 <div class="mb-10 max-w-3xl">
 <span class="founder-label">ACT 01 — OUR ORIGIN SCRIPT</span>
 <h2 class="font-anton text-4xl md:text-5xl uppercase tracking-tight text-[#2C1C18] leading-tight mb-4">Forged in Bengaluru.<br><span class="text-[#8B1C14]">Proven across the globe.</span></h2>
-<p class="font-grotesk text-base text-[#665C58] leading-relaxed">Founded in 2019 by Dhanu Krishnnaa, Digital Magnet Media was built on a singular conviction: modern digital marketing should look, feel, and resonate like cinema—backed by serious performance engineering.</p>
+<p class="font-grotesk text-base text-[#665C58] leading-relaxed">Digital Magnet Media was built with a vision to bring creativity, strategic thinking and performance-driven marketing together. Founded in Bengaluru, the journey is driven by a passion for cinema, music, digital media and helping brands create a meaningful presence in the digital world.</p>
 </div>
 <div class="founder-panel">
 <article class="founder-id">
-<div class="founder-id-top"><span class="founder-label">FOUNDER &amp; DIRECTOR</span><span class="founder-stamp">DIRECTOR</span></div>
+<div class="founder-id-top"><span class="founder-label">FOUNDER &amp; CEO</span><span class="founder-stamp">FOUNDER</span></div>
 <img class="founder-portrait" src="assets/images/founder-DMM.webp" alt="Dhanu Krishnnaa, Founder and CEO of Digital Magnet Media" width="480" height="480" loading="lazy"/>
 <h3 class="font-anton text-xl uppercase text-[#2C1C18]">Dhanu Krishnnaa</h3>
 <p class="founder-label">FOUNDER &amp; CEO</p>
@@ -147,24 +123,24 @@ permalink: /about.html
 <div class="founder-profile">
 <span class="founder-label">THE FOUNDER’S VISION</span>
 <blockquote class="founder-quote">“We build campaigns that cut through the noise—pairing clear brand conviction with measurable commercial performance.”</blockquote>
-<p class="founder-bio">In 2019, digital marketing was drowning in automated jargon, sterile analytics dashboards, and interchangeable creative templates. Brands were spending millions yet remaining emotionally invisible. Dhanu Krishnnaa founded Digital Magnet Media in Bengaluru to pursue a hybrid discipline: cinematic, narrative-driven brand building integrated with technical performance marketing.</p>
-<p class="founder-bio mt-4">Since 2019, Dhanu has spearheaded high-velocity go-to-market roadmaps, hyper-growth scaling initiatives, and cultural brand turns. Today, operating across our office branches in Bengaluru and New York, our office branch stewards brands with the same conviction: challenger spirit and precise execution.</p>
-<div class="founder-metrics">
-<div class="founder-metric"><div><span class="material-symbols-outlined" aria-hidden="true">workspace_premium</span><strong>SINCE 2019</strong></div><span class="founder-label">BUILDING BRANDS</span></div>
-<div class="founder-metric"><div><span class="material-symbols-outlined" aria-hidden="true">trending_up</span><strong>₹140CR+</strong></div><span class="founder-label">CLIENT REVENUE DRIVEN</span></div>
-<div class="founder-metric"><div><span class="material-symbols-outlined" aria-hidden="true">emoji_events</span><strong>4+ AWARDS</strong></div><span class="founder-label">INDUSTRY HONORS</span></div>
+
+
+<p class="founder-bio">Founded by Dhanu Krishnnaa, Digital Magnet Media was built on a passion for digital marketing, cinema, music and creative storytelling. With hands-on professional experience across film promotions, music and entertainment operations, performance marketing and digital rights management, Dhanu brings together industry knowledge and practical execution. From promoting Kannada and Telugu feature films to managing digital music operations and executing advertising campaigns, his journey has shaped a vision to create a marketing agency that understands both creativity and performance. Today, Digital Magnet Media aims to help businesses, production houses, music labels and emerging brands build their presence and connect with the right audiences.</p><div class="founder-metrics">
+<div class="founder-metric"><div><span class="material-symbols-outlined" aria-hidden="true">workspace_premium</span><strong>FILM &amp; MUSIC</strong></div><span class="founder-label">ENTERTAINMENT MARKETING</span></div>
+<div class="founder-metric"><div><span class="material-symbols-outlined" aria-hidden="true">trending_up</span><strong>2019</strong></div><span class="founder-label">YEAR FOUNDED</span></div>
+<div class="founder-metric"><div><span class="material-symbols-outlined" aria-hidden="true">emoji_events</span><strong>DIGITAL</strong></div><span class="founder-label">INDUSTRY EXPERTISE</span></div>
 <div class="founder-metric"><div><span class="material-symbols-outlined" aria-hidden="true">public</span><strong>BLR // NYC</strong></div><span class="founder-label">PERFORMANCE HQ</span></div>
 </div>
 </div>
 </div>
 </section><!-- AWARDS AND RECOGNITION -->
 <section class="max-w-7xl mx-auto px-6 md:px-12 pb-20 border-b border-[#E2DBD1]" id="awards">
-<div class="awards-heading"><div><span class="founder-label">THE APPLAUSE</span><h2 class="font-anton text-3xl uppercase text-[#2C1C18]">Awards &amp; Recognition</h2></div><p class="founder-label">CELEBRATING CREATIVE EXCELLENCE &amp; PERFORMANCE BENCHMARKS</p></div>
+<div class="awards-heading"><div><span class="founder-label">OUR APPROACH</span><h2 class="font-anton text-3xl uppercase text-[#2C1C18]">What Defines Our Work</h2></div><p class="founder-label">STRATEGY, CREATIVITY &amp; PERFORMANCE</p></div>
 <div class="awards-grid">
-<article class="award-card"><span class="material-symbols-outlined award-icon" aria-hidden="true">workspace_premium</span><h3>Best Digital Campaign</h3><p>Recognizing impactful digital storytelling and performance-led brand campaigns.</p></article>
-<article class="award-card"><span class="material-symbols-outlined award-icon" aria-hidden="true">emoji_events</span><h3>Top Growth Agency</h3><p>Recognizing strategic growth, compelling creative, and measurable brand performance.</p></article>
-<article class="award-card"><span class="material-symbols-outlined award-icon" aria-hidden="true">military_tech</span><h3>Creative Agency of Year</h3><p>Celebrating creative thinking, distinctive brand narratives, and memorable execution.</p></article>
-<article class="award-card"><span class="material-symbols-outlined award-icon" aria-hidden="true">trending_up</span><h3>Search Marketing Excellence</h3><p>Recognizing search strategies that connect audience intent with meaningful brand growth.</p></article>
+<article class="award-card"><span class="material-symbols-outlined award-icon" aria-hidden="true">workspace_premium</span><h3>Strategic Thinking</h3><p>Every campaign starts with understanding the brand, audience and business objectives.</p></article>
+<article class="award-card"><span class="material-symbols-outlined award-icon" aria-hidden="true">emoji_events</span><h3>Creative Storytelling</h3><p>Building memorable brand narratives through creative ideas and compelling content.</p></article>
+<article class="award-card"><span class="material-symbols-outlined award-icon" aria-hidden="true">military_tech</span><h3>Performance Focus</h3><p>Data-driven advertising and campaign optimisation focused on measurable outcomes.</p></article>
+<article class="award-card"><span class="material-symbols-outlined award-icon" aria-hidden="true">trending_up</span><h3>Industry Expertise</h3><p>Practical experience across entertainment, music, digital marketing and content protection.</p></article>
 </div>
 </section>
 <!-- CLASSY CINEMATIC QUOTE BLOCK -->
@@ -262,13 +238,13 @@ permalink: /about.html
         Ready to make your brand unforgettable?
       </h2>
 <p class="font-grotesk text-lg text-white/85 max-w-xl mx-auto mb-8 font-light">
-        Schedule a private pitch diagnostic with our principal cast. We'll audit your current positioning and unveil the cinematic roadmap to scale.
+        Every great brand starts with a great conversation. Tell us about your vision, and let's explore how strategic marketing and creative storytelling can take your brand forward.
       </p>
 <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-<a class="w-full sm:w-auto bg-[#F5F2EC] hover:bg-white text-[#8B1C14] font-mono text-xs uppercase tracking-wider font-bold px-8 py-3.5 rounded transition-all shadow hover:shadow-md" href="mailto:hello@digitalmagnetmedia.com">
+<a class="w-full sm:w-auto bg-[#F5F2EC] hover:bg-white text-[#8B1C14] font-mono text-xs uppercase tracking-wider font-bold px-8 py-3.5 rounded transition-all shadow hover:shadow-md" href="mailto:info@digitalmagnetmedia.com">
           Start a Project
         </a>
-<a class="w-full sm:w-auto border border-white/40 hover:border-white text-white font-mono text-xs uppercase tracking-wider font-semibold px-8 py-3.5 rounded transition-colors" href="#">
+<a class="w-full sm:w-auto border border-white/40 hover:border-white text-white font-mono text-xs uppercase tracking-wider font-semibold px-8 py-3.5 rounded transition-colors" href="services.html">
           Explore Case Studies
         </a>
 </div>
