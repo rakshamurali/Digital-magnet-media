@@ -39,7 +39,7 @@ permalink: /about.html
 
             <div class="viewfinder__topline">
               <span class="viewfinder__telemetry"><span class="viewfinder__record-dot" aria-hidden="true"></span>{{ site.data.about.hero.frame_label | escape }}</span>
-              <span class="viewfinder__frame" id="frame-ticker" aria-hidden="true">FRM 0024</span>
+              <span class="viewfinder__frame" id="frame-ticker" aria-hidden="true">{{ site.data.about.hero.ticker_initial | escape }}</span>
             </div>
 
             <div class="viewfinder__reels">
@@ -54,7 +54,7 @@ permalink: /about.html
               <img class="viewfinder__reel viewfinder__reel--right" src="{{ '/assets/images/about/film-reel.svg' | relative_url }}" alt="" width="96" height="96" aria-hidden="true">
             </div>
 
-            <div class="film-stages" aria-label="Campaign process">
+            <div class="film-stages" aria-label="{{ site.data.about.hero.process_aria_label | escape }}">
               {%- for stage in site.data.about.hero.stages -%}
                 <div class="film-stage{% if forloop.first %} is-active{% endif %}" data-stage="{{ forloop.index0 }}"{% if forloop.first %} aria-current="step"{% endif %}>
                   <span class="film-stage__title"><i>{{ forloop.index | prepend: '0' }}</i>{{ stage.title | escape }}</span>
@@ -72,8 +72,8 @@ permalink: /about.html
       </div>
 
       <div class="about-hero__footer about-container">
-        <div class="scroll-prompt"><span class="scroll-prompt__line" aria-hidden="true"><i></i></span><span>SCROLL TO REEL</span></div>
-        <span class="about-hero__footer-note">FILM PROMOTIONS · MUSIC · DIGITAL</span>
+        <div class="scroll-prompt"><span class="scroll-prompt__line" aria-hidden="true"><i></i></span><span>{{ site.data.about.hero.scroll_prompt | escape }}</span></div>
+        <span class="about-hero__footer-note">{{ site.data.about.hero.footer_note | escape }}</span>
       </div>
     </section>
 
@@ -89,7 +89,7 @@ permalink: /about.html
           <p class="story-columns__lead">{{ site.data.about.story.lead | escape }}</p>
           {%- for paragraph in site.data.about.story.paragraphs -%}<p class="story-columns__body">{{ paragraph | escape }}</p>{%- endfor -%}
         </div>
-        <div class="about-statistics" aria-label="Digital Magnet Media statistics">
+        <div class="about-statistics" aria-label="{{ site.data.about.story.statistics_aria_label | escape }}">
           {%- for stat in site.data.about.story.statistics -%}
             <div class="about-statistic">
               <strong class="about-statistic__number">
@@ -150,9 +150,9 @@ permalink: /about.html
                 <span>{{ card.number | escape }} // —</span>
                 <img src="{{ '/assets/images/about/award-mark.svg' | relative_url }}" alt="" width="28" height="28" aria-hidden="true">
               </div>
-              <h3>Recognition details pending</h3>
-              <p class="award-card__issuer">AWARD · YEAR · BODY TO BE CONFIRMED</p>
-              <p class="award-card__copy">No award or achievement claim is shown until its details are verified and approved.</p>
+              <h3>{{ site.data.about.awards.card_title | escape }}</h3>
+              <p class="award-card__issuer">{{ site.data.about.awards.card_issuer | escape }}</p>
+              <p class="award-card__copy">{{ site.data.about.awards.card_copy | escape }}</p>
             </article>
           {%- endfor -%}
         </div>
