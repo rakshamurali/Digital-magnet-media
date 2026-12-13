@@ -9,3 +9,19 @@
 
 .practice-track.is-reordering .practice-logo-button{transition:translate 0ms!important}.practice-action-row{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:12px}.practice-action-row .practice-explore{margin-top:0}.practice-autoplay{width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0;background:transparent;color:#8D8882;font:600 10px/1 'Space Grotesk',sans-serif;cursor:pointer;transition:color .25s ease}.practice-autoplay:hover{color:#8B1C14}.practice-progress{width:76px;height:2px;margin:4px auto 0;overflow:hidden;background:rgba(139,28,20,.14)}.practice-progress-fill{display:block;width:100%;height:100%;background:#B68B3D;transform:scaleX(0);transform-origin:left center}.practice-progress-fill.is-running{animation:practice-progress 1000ms linear forwards}.practice-progress-fill.is-paused{animation-play-state:paused!important}@keyframes practice-progress{to{transform:scaleX(1)}}.practice-section.is-offscreen *{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){.practice-section.is-offscreen *{animation-play-state:paused!important}}
+
+
+/* Physical centered carousel track: the active slide is translated to the viewport center. */
+.practice-viewport{overflow:hidden;touch-action:pan-y;overscroll-behavior-x:contain}
+.practice-track{display:flex;width:max-content;min-width:100%;grid-template-columns:none;gap:0;transform:translate3d(0,0,0);transition:transform 350ms cubic-bezier(.2,.8,.2,1);will-change:transform}
+.practice-track.is-snapping,.practice-track.is-dragging{transition:none!important}
+.practice-logo-button{flex:0 0 var(--practice-slide-width,180px);width:var(--practice-slide-width,180px);opacity:.56;transition:translate 300ms cubic-bezier(.2,.8,.2,1),transform 300ms cubic-bezier(.2,.8,.2,1),color 300ms ease,opacity 300ms ease}
+.practice-logo-button.is-active{opacity:1}
+.practice-logo-button:not(.is-active) .practice-logo-art{transform:translateZ(0) scale(.76);opacity:.62;filter:saturate(.68)}
+.practice-logo-button:not(.is-active):hover .practice-logo-art{transform:translateZ(12px) scale(.9);opacity:.88}
+.practice-logo-button.is-active .practice-logo-art{transform:translateZ(36px) scale(1.2)}
+.practice-logo-button.is-active:hover .practice-logo-art{transform:translateZ(36px) scale(1.22)}
+.practice-pending-note{margin-top:10px!important;font-size:12px!important;color:#7e5a32!important}
+@media(max-width:1050px){.practice-viewport{overflow:hidden;scroll-behavior:auto}.practice-track{padding:0}.practice-logo-button{flex-basis:var(--practice-slide-width,145px);width:var(--practice-slide-width,145px)}.practice-logo-button.is-active .practice-logo-art{transform:translateZ(30px) scale(1.18)}}
+@media(max-width:700px){.practice-track{padding:0}.practice-logo-button{flex-basis:var(--practice-slide-width,112px);width:var(--practice-slide-width,112px);height:220px}.practice-logo-button.is-active .practice-logo-art{transform:translateZ(26px) scale(1.16)}.practice-logo-button:not(.is-active) .practice-logo-art{transform:translateZ(0) scale(.72)}}
+@media(max-width:390px){.practice-logo-button{flex-basis:var(--practice-slide-width,110px);width:var(--practice-slide-width,110px)}}
