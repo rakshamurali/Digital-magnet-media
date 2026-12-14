@@ -174,6 +174,7 @@
     var openTimer = 0;
     var closeTimer = 0;
     var resizeTimer = 0;
+    var progressFrame = 0;
     var centerFrame = 0;
     var openFrame = 0;
     var closeFrame = 0;
@@ -200,17 +201,15 @@
       if (!button || !viewport.clientWidth) return;
       if (centerFrame) { window.cancelAnimationFrame(centerFrame); centerFrame = 0; }
       activeButton = button;
-      var viewportRect = viewport.getBoundingClientRect();
-      var buttonRect = button.getBoundingClientRect();
-      trackX = readTrackX() + viewportRect.left + viewport.clientWidth / 2 - buttonRect.left - buttonRect.width / 2;
+      trackX = viewport.clientWidth / 2 - position * slideWidth - slideWidth / 2;
       track.classList.toggle('is-snapping', animate === false);
       track.style.transform = 'translate3d(' + trackX + 'px, 0, 0)';
       if (animate === false) {
-        void track.offsetWidth;
-        if (centerFrame) window.cancelAnimationFrame(centerFrame);
         centerFrame = window.requestAnimationFrame(function () {
-          track.classList.remove('is-snapping');
-          centerFrame = 0;
+          centerFrame = window.requestAnimationFrame(function () {
+            track.classList.remove('is-snapping');
+            centerFrame = 0;
+          });
         });
       }
     }
@@ -225,13 +224,19 @@
     }
 
     function syncActiveSlide() {
-      activeButton = buttons[trackPosition] || null;
-      buttons.forEach(function (button, position) {
-        var isActive = position === trackPosition;
-        button.classList.toggle('is-active', isActive);
-        button.setAttribute('aria-pressed', isActive ? 'true' : 'false');
-        button.tabIndex = isActive ? 0 : -1;
-      });
+      var previous = activeButton;
+      var next = buttons[trackPosition] || null;
+      if (previous && previous !== next) {
+        previous.classList.remove('is-active');
+        previous.setAttribute('aria-pressed', 'false');
+        previous.tabIndex = -1;
+      }
+      if (next) {
+        next.classList.add('is-active');
+        next.setAttribute('aria-pressed', 'true');
+        next.tabIndex = 0;
+      }
+      activeButton = next;
     }
 
     function serviceIndexAt(position) {
@@ -269,8 +274,8 @@
           tagline.classList.remove('is-out');
           name.classList.add('is-in');
           tagline.classList.add('is-in');
-          titleInTimer = window.setTimeout(function () { name.classList.remove('is-in'); tagline.classList.remove('is-in'); titleInTimer = 0; }, 320);
-        }, 100);
+          titleInTimer = window.setTimeout(function () { name.classList.remove('is-in'); tagline.classList.remove('is-in'); titleInTimer = 0; }, 520);
+        }, 180);
       } else {
         name.textContent = service.title;
         tagline.textContent = service.tagline;
@@ -333,9 +338,12 @@
     function resetProgress() {
       if (!progressFill) return;
       progressFill.classList.remove('is-running', 'is-paused');
-      void progressFill.offsetWidth;
-      progressFill.classList.add('is-running');
-      if (!canAutoplay()) progressFill.classList.add('is-paused');
+      if (progressFrame) window.cancelAnimationFrame(progressFrame);
+      progressFrame = window.requestAnimationFrame(function () {
+        progressFrame = 0;
+        progressFill.classList.add('is-running');
+        if (!canAutoplay()) progressFill.classList.add('is-paused');
+      });
     }
 
     function pauseAutoplay(preserveTime) {
@@ -386,11 +394,11 @@
       [autoplayTimer, titleTimer, titleInTimer, openTimer, closeTimer, resizeTimer, suppressClickTimer].forEach(function (timer) {
         if (timer) window.clearTimeout(timer);
       });
-      [centerFrame, openFrame, closeFrame].forEach(function (frame) {
+      [progressFrame, centerFrame, openFrame, closeFrame].forEach(function (frame) {
         if (frame) window.cancelAnimationFrame(frame);
       });
       autoplayTimer = titleTimer = titleInTimer = openTimer = closeTimer = resizeTimer = suppressClickTimer = 0;
-      centerFrame = openFrame = closeFrame = 0;
+      progressFrame = centerFrame = openFrame = closeFrame = 0;
       if (observer) observer.disconnect();
       if (removalObserver) removalObserver.disconnect();
     }
@@ -506,6 +514,7 @@
       if (event.target !== track || event.propertyName !== 'transform') return;
       moving = false;
       if (trackPosition < services.length || trackPosition >= services.length * 2) {
+        track.classList.add('is-snapping');
         trackPosition = services.length + activeIndex;
         syncActiveSlide();
         centerAndAnimate(trackPosition, false);
@@ -591,7 +600,7 @@
     });
 
     root.addEventListener('pointermove', function (event) {
-      if (event.pointerType === 'touch' || root.classList.contains('is-detail-open')) return;
+      if (event.pointerType === 'touch' || moving || root.classList.contains('is-detail-open')) return;
       var rect = activeButton.getBoundingClientRect();
       var x = (event.clientX - (rect.left + rect.width / 2)) / Math.max(rect.width / 2, 1);
       var y = (event.clientY - (rect.top + rect.height / 2)) / Math.max(rect.height / 2, 1);

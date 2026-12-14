@@ -13,7 +13,7 @@
 
 /* Physical centered carousel track: the active slide is translated to the viewport center. */
 .practice-viewport{overflow:hidden;touch-action:pan-y;overscroll-behavior-x:contain}
-.practice-track{display:flex;width:max-content;min-width:100%;grid-template-columns:none;gap:0;transform:translate3d(0,0,0);transition:transform 350ms cubic-bezier(.2,.8,.2,1);will-change:transform}
+.practice-track{display:flex;width:max-content;min-width:100%;grid-template-columns:none;gap:0;transform:translate3d(0,0,0);transition:transform 700ms cubic-bezier(.25,.1,.25,1);will-change:transform}
 .practice-track.is-snapping,.practice-track.is-dragging{transition:none!important}
 .practice-logo-button{flex:0 0 var(--practice-slide-width,180px);width:var(--practice-slide-width,180px);opacity:.56;transition:translate 300ms cubic-bezier(.2,.8,.2,1),transform 300ms cubic-bezier(.2,.8,.2,1),color 300ms ease,opacity 300ms ease}
 .practice-logo-button.is-active{opacity:1}
@@ -25,3 +25,12 @@
 @media(max-width:1050px){.practice-viewport{overflow:hidden;scroll-behavior:auto}.practice-track{padding:0}.practice-logo-button{flex-basis:var(--practice-slide-width,145px);width:var(--practice-slide-width,145px)}.practice-logo-button.is-active .practice-logo-art{transform:translateZ(30px) scale(1.18)}}
 @media(max-width:700px){.practice-track{padding:0}.practice-logo-button{flex-basis:var(--practice-slide-width,112px);width:var(--practice-slide-width,112px);height:220px}.practice-logo-button.is-active .practice-logo-art{transform:translateZ(26px) scale(1.16)}.practice-logo-button:not(.is-active) .practice-logo-art{transform:translateZ(0) scale(.72)}}
 @media(max-width:390px){.practice-logo-button{flex-basis:var(--practice-slide-width,110px);width:var(--practice-slide-width,110px)}}
+
+
+/* One coordinated glide: track, selected mark, neighboring opacity and copy share the same easing. */
+.practice-logo-button{box-sizing:border-box;transform:rotateX(var(--tilt-x)) rotateY(var(--tilt-y));scale:var(--button-scale);transition:translate 300ms cubic-bezier(.25,.1,.25,1),transform 300ms cubic-bezier(.25,.1,.25,1),scale 700ms cubic-bezier(.25,.1,.25,1),color 700ms cubic-bezier(.25,.1,.25,1),opacity 700ms cubic-bezier(.25,.1,.25,1)}
+.practice-logo-art{transition:transform 700ms cubic-bezier(.25,.1,.25,1),opacity 700ms cubic-bezier(.25,.1,.25,1),filter 700ms cubic-bezier(.25,.1,.25,1)}
+.practice-logo-caption{transition:opacity 650ms cubic-bezier(.25,.1,.25,1),transform 650ms cubic-bezier(.25,.1,.25,1)}
+.practice-active-name,.practice-active-tagline{transition-duration:160ms;transition-timing-function:cubic-bezier(.25,.1,.25,1)}
+.practice-active-name.is-in,.practice-active-tagline.is-in{animation-duration:520ms;animation-timing-function:cubic-bezier(.25,.1,.25,1)}
+.practice-track.is-snapping .practice-logo-button,.practice-track.is-snapping .practice-logo-art,.practice-track.is-snapping .practice-logo-caption{transition:none!important}
